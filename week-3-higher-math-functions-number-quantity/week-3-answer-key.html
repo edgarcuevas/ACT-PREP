@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 3 Answer Key &amp; Explanations</title>
+  <style>
+    :root {
+      --color-primary: #273c2c;
+      --color-secondary: #626868;
+      --color-muted: #939196;
+      --color-accent: #d3c1d2;
+      --color-canvas: #ffe2fe;
+      --color-surface: #ffffff;
+    }
+
+    @page {
+      size: letter;
+      margin: 0.55in 0.6in 0.6in;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 9.8pt;
+      line-height: 1.48;
+      color: var(--color-primary);
+      background-color: var(--color-surface);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .hero {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      padding: 16px 20px;
+      border-radius: 10px;
+      border-bottom: 4px solid var(--color-accent);
+      margin-bottom: 14px;
+    }
+
+    .hero-kicker {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 16pt;
+      line-height: 1.2;
+      color: var(--color-canvas);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 9.2pt;
+      color: var(--color-surface);
+    }
+
+    h2 {
+      font-size: 12pt;
+      color: var(--color-primary);
+      border-bottom: 2px solid var(--color-accent);
+      padding-bottom: 4px;
+      margin: 14px 0 10px;
+      break-after: avoid;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+
+    .quick-cell {
+      border: 1px solid var(--color-muted);
+      border-radius: 6px;
+      padding: 5px 8px;
+      background-color: var(--color-canvas);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9pt;
+    }
+
+    .quick-cell .q-id {
+      color: var(--color-secondary);
+      font-weight: 600;
+    }
+
+    .quick-cell .ans {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 8.5pt;
+    }
+
+    .solution-card {
+      border: 1px solid var(--color-muted);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 8px;
+      padding: 9px 13px;
+      margin-bottom: 9px;
+      background-color: var(--color-surface);
+      break-inside: avoid;
+    }
+
+    .sol-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .sol-title {
+      font-weight: 700;
+      color: var(--color-primary);
+      font-size: 9.8pt;
+    }
+
+    .sol-badges {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge-topic {
+      background-color: var(--color-accent);
+      color: var(--color-primary);
+      font-size: 7.5pt;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .badge-ans {
+      background-color: var(--color-primary);
+      color: var(--color-canvas);
+      font-size: 8pt;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+
+    .sol-body {
+      margin: 0;
+      color: var(--color-secondary);
+      font-size: 9.2pt;
+    }
+
+    .sol-body strong {
+      color: var(--color-primary);
+    }
+
+    .trap-note {
+      margin-top: 5px;
+      padding: 4px 8px;
+      background-color: var(--color-canvas);
+      border-radius: 5px;
+      font-size: 8.5pt;
+      color: var(--color-primary);
+    }
+
+    .doc-footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--color-muted);
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: var(--color-secondary);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-kicker">ACT Math 4-Week Study Plan &bull; Week 3</div>
+    <h1>Answer Key &amp; Worked Explanations</h1>
+    <p>Use this key to grade <strong>Week 3 Practice Packet</strong> and log any missed questions before starting Week 4's timed practice tests.</p>
+  </header>
+
+  <h2>Quick-Check Answer Grid</h2>
+  <div class="quick-grid">
+    <div class="quick-cell"><span class="q-id">Q1</span><span class="ans">D</span></div>
+    <div class="quick-cell"><span class="q-id">Q2</span><span class="ans">G</span></div>
+    <div class="quick-cell"><span class="q-id">Q3</span><span class="ans">D</span></div>
+    <div class="quick-cell"><span class="q-id">Q4</span><span class="ans">J</span></div>
+    <div class="quick-cell"><span class="q-id">Q5</span><span class="ans">B</span></div>
+    <div class="quick-cell"><span class="q-id">Q6</span><span class="ans">G</span></div>
+    <div class="quick-cell"><span class="q-id">Q7</span><span class="ans">B</span></div>
+    <div class="quick-cell"><span class="q-id">Q8</span><span class="ans">G</span></div>
+    <div class="quick-cell"><span class="q-id">Q9</span><span class="ans">B</span></div>
+    <div class="quick-cell"><span class="q-id">Q10</span><span class="ans">J</span></div>
+    <div class="quick-cell"><span class="q-id">Q11</span><span class="ans">C</span></div>
+    <div class="quick-cell"><span class="q-id">Q12</span><span class="ans">H</span></div>
+    <div class="quick-cell"><span class="q-id">Q13</span><span class="ans">B</span></div>
+    <div class="quick-cell"><span class="q-id">Q14</span><span class="ans">F</span></div>
+    <div class="quick-cell"><span class="q-id">Q15</span><span class="ans">C</span></div>
+  </div>
+
+  <h2>Part A: Function Notation, Domain/Range &amp; Transformations</h2>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 1</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Function Evaluation</span>
+        <span class="badge-ans">Answer: D (19)</span>
+      </div>
+    </div>
+    <p class="sol-body"><i>f</i>(&minus;2) = 2(&minus;2)<sup>2</sup> &minus; 3(&minus;2) + 5 = 2(4) + 6 + 5 = 8 + 6 + 5 = <strong>19</strong>.</p>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 2</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Composite Functions</span>
+        <span class="badge-ans">Answer: G (11)</span>
+      </div>
+    </div>
+    <p class="sol-body">Work inside out: <i>g</i>(2) = 2<sup>2</sup> + 1 = 5. Then <i>f</i>(5) = 3(5) &minus; 4 = <strong>11</strong>.</p>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 3</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Domain Restrictions</span>
+        <span class="badge-ans">Answer: D</span>
+      </div>
+    </div>
+    <p class="sol-body">The square root requires <i>x</i> &minus; 3 &ge; 0 (so <i>x</i> &ge; 3). The denominator cannot be zero, so <i>x</i> &minus; 7 &ne; 0 (<i>x</i> &ne; 7). Combined: <strong><i>x</i> &ge; 3 and <i>x</i> &ne; 7</strong>.</p>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 4</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Graph Transformations</span>
+        <span class="badge-ans">Answer: J (6, &minus;2)</span>
+      </div>
+    </div>
+    <p class="sol-body"><i>f</i>(<i>x</i> &minus; 4) shifts the graph <strong>right 4</strong> (2 + 4 = 6), and + 3 shifts it <strong>up 3</strong> (&minus;5 + 3 = &minus;2). New vertex: <strong>(6, &minus;2)</strong>.</p>
+    <div class="trap-note"><strong>Common Trap:</strong> Inside parentheses, (<i>x</i> &minus; 4) shifts <em>right</em> (+4), not left.</div>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 5</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Reflections</span>
+        <span class="badge-ans">Answer: B (&minus;3, &minus;8)</span>
+      </div>
+    </div>
+    <p class="sol-body"><i>y</i> = &minus;<i>g</i>(<i>x</i>) negates the <i>y</i>-coordinate (reflects over the <i>x</i>-axis): (&minus;3, 8) &rarr; <strong>(&minus;3, &minus;8)</strong>.</p>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 6</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Inverse Functions</span>
+        <span class="badge-ans">Answer: G (5)</span>
+      </div>
+    </div>
+    <p class="sol-body"><i>f</i><sup>&minus;1</sup>(11) asks "what <i>x</i> gives <i>f</i>(<i>x</i>) = 11?" Set 4<i>x</i> &minus; 9 = 11 &rarr; 4<i>x</i> = 20 &rarr; <strong><i>x</i> = 5</strong>.</p>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 7</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Exponential Growth</span>
+        <span class="badge-ans">Answer: B</span>
+      </div>
+    </div>
+    <p class="sol-body">Initial amount = 500, growth factor = 2, and it doubles every 3 hours (so at <i>t</i> = 3, the exponent is 3/3 = 1): <strong><i>P</i>(<i>t</i>) = 500(2)<sup><i>t</i>/3</sup></strong>.</p>
+  </article>
+
+  <h2>Part B: Exponents, Matrices &amp; Complex Numbers</h2>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 8</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Exponent Rules</span>
+        <span class="badge-ans">Answer: G</span>
+      </div>
+    </div>
+    <p class="sol-body">Square the numerator: 3<sup>2</sup><i>x</i><sup>8</sup><i>y</i><sup>&minus;4</sup> = 9<i>x</i><sup>8</sup><i>y</i><sup>&minus;4</sup>. Divide by <i>x</i><sup>3</sup><i>y</i><sup>1</sup>: 9<i>x</i><sup>8&minus;3</sup><i>y</i><sup>&minus;4&minus;1</sup> = 9<i>x</i><sup>5</sup><i>y</i><sup>&minus;5</sup> = <strong>9<i>x</i><sup>5</sup> / <i>y</i><sup>5</sup></strong>.</p>
+    <div class="trap-note"><strong>Common Trap:</strong> Choice F (6<i>x</i><sup>5</sup>/<i>y</i><sup>5</sup>) multiplies 3 &times; 2 instead of squaring 3<sup>2</sup> = 9.</div>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 9</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Fractional Exponents</span>
+        <span class="badge-ans">Answer: B (9 1/4)</span>
+      </div>
+    </div>
+    <p class="sol-body">27<sup>2/3</sup> = (<sup>3</sup>&radic;27)<sup>2</sup> = 3<sup>2</sup> = 9. And 16<sup>&minus;1/2</sup> = 1 / &radic;16 = 1/4. Sum = <strong>9 1/4</strong>.</p>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 10</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Matrix Operations</span>
+        <span class="badge-ans">Answer: J (10)</span>
+      </div>
+    </div>
+    <p class="sol-body">Focus only on row 2, column 1: 2(4) &minus; (&minus;2) = 8 + 2 = <strong>10</strong>.</p>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 11</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Complex Numbers</span>
+        <span class="badge-ans">Answer: C (22 &minus; 7i)</span>
+      </div>
+    </div>
+    <p class="sol-body">FOIL: 12 &minus; 15<i>i</i> + 8<i>i</i> &minus; 10<i>i</i><sup>2</sup> = 12 &minus; 7<i>i</i> &minus; 10(&minus;1) = 12 + 10 &minus; 7<i>i</i> = <strong>22 &minus; 7<i>i</i></strong>.</p>
+  </article>
+
+  <h2>Part C: Timed Geometry Maintenance &amp; Mixed Mini-Section</h2>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 12</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Special Right Triangles</span>
+        <span class="badge-ans">Answer: H (7&radic;3)</span>
+      </div>
+    </div>
+    <p class="sol-body">In a 30-60-90 triangle (1 : &radic;3 : 2), shorter leg = 14 / 2 = 7 cm. Longer leg = <strong>7&radic;3</strong> cm.</p>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 13</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Circle Equation</span>
+        <span class="badge-ans">Answer: B</span>
+      </div>
+    </div>
+    <p class="sol-body">Match (<i>x</i> &minus; <i>h</i>)<sup>2</sup> + (<i>y</i> &minus; <i>k</i>)<sup>2</sup> = <i>r</i><sup>2</sup>: center = <strong>(&minus;5, 2)</strong> and radius = &radic;49 = <strong>7</strong>.</p>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 14</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Right Triangle Trigonometry</span>
+        <span class="badge-ans">Answer: F (5/12)</span>
+      </div>
+    </div>
+    <p class="sol-body">Opposite = 5, hypotenuse = 13. By the 5-12-13 Pythagorean triple, adjacent = 12. So tan <i>A</i> = opposite / adjacent = <strong>5/12</strong>.</p>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 15</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Coordinate Geometry</span>
+        <span class="badge-ans">Answer: C (10)</span>
+      </div>
+    </div>
+    <p class="sol-body">&Delta;<i>x</i> = 4 &minus; (&minus;2) = 6; &Delta;<i>y</i> = &minus;5 &minus; 3 = &minus;8. Distance = &radic;(6<sup>2</sup> + (&minus;8)<sup>2</sup>) = &radic;100 = <strong>10</strong> (a 6-8-10 right triangle).</p>
+  </article>
+
+  <footer class="doc-footer">
+    <span>Week 3 Answer Key &bull; Functions, Number &amp; Quantity &amp; Geometry</span>
+    <span>Next: Week 4 Full Timed Integration &amp; Error Log</span>
+  </footer>
+</body>
+</html>

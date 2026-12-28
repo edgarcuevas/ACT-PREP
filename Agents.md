@@ -42,3 +42,39 @@ Use these variables in any HTML/CSS documentation:
 - **On `#273c2c`:** Use `#ffffff` or `#ffe2fe` for text (9.93:1+).
 - **On `#626868`:** Use `#ffffff` for text (5.68:1).
 - **Borders & Dividers:** Use `#939196` on `#ffffff` (3.12:1 UI contrast).
+
+---
+
+## Repository Folder Structure (4-Week Study Plan)
+
+Weekly study materials are organized into labeled subfolders:
+
+- `week-1-foundation-essential-skills-modeling/` — Integrating Essential Skills + Modeling (Days 1–5)
+- `week-2-core-mechanics-algebra-stats/` — Algebra + Statistics & Probability (Days 1–5)
+- `week-3-higher-math-functions-number-quantity/` — Functions + Number & Quantity + Geometry Maintenance (Days 1–5)
+- `week-4-full-timed-integration/` — Full Timed Practice Tests & Error Log Review
+
+Each week folder should contain:
+- `week-<n>-practice-packet.html` & `week-<n>-practice-packet.pdf`
+- `week-<n>-answer-key.html` & `week-<n>-answer-key.pdf`
+
+---
+
+## PDF Generation Guidelines
+
+HTML files are the source of truth and are rendered to PDF using headless **Google Chrome** so CSS custom properties, Flexbox/Grid, math fractions, and the official Coolors palette render with exact fidelity:
+
+```bash
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+"$CHROME" --headless --disable-gpu --no-pdf-header-footer \
+  --print-to-pdf="/absolute/path/output.pdf" \
+  "file:///absolute/path/input.html"
+```
+
+### Required Print CSS Rules
+
+- **Preserve background colors:** Always set `-webkit-print-color-adjust: exact; print-color-adjust: exact;` on `body`; otherwise Chrome strips `#273c2c`, `#d3c1d2`, and `#ffe2fe` fills when exporting to PDF.
+- **Page setup:** Use `@page { size: letter; margin: 0.55in 0.6in 0.6in; }` and pass `--no-pdf-header-footer` to suppress browser URL/timestamp margins.
+- **Clean page breaks:** Apply `break-inside: avoid;` to `.question-card`, `.solution-card`, `.ref-box`, and `.quick-grid`, and `break-after: avoid;` to section headers.
+- **Print-friendly canvas:** Keep `body` background `#ffffff` in PDFs and use `#ffe2fe` for formula boxes, trap callouts, and subtle choice/grid tints.
+

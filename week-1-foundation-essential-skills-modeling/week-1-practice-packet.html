@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 1 Practice Packet — Essential Skills &amp; Modeling</title>
+  <style>
+    :root {
+      --color-primary: #273c2c;
+      --color-secondary: #626868;
+      --color-muted: #939196;
+      --color-accent: #d3c1d2;
+      --color-canvas: #ffe2fe;
+      --color-surface: #ffffff;
+    }
+
+    @page {
+      size: letter;
+      margin: 0.55in 0.6in 0.6in;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.48;
+      color: var(--color-primary);
+      background-color: var(--color-surface);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .hero {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      padding: 16px 20px;
+      border-radius: 10px;
+      border-bottom: 4px solid var(--color-accent);
+      margin-bottom: 14px;
+    }
+
+    .hero-kicker {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 16pt;
+      line-height: 1.2;
+      color: var(--color-canvas);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 9.2pt;
+      color: var(--color-surface);
+    }
+
+    .meta-bar {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      background-color: rgba(255, 226, 254, 0.14);
+      border: 1px solid var(--color-accent);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 8.4pt;
+      color: var(--color-canvas);
+    }
+
+    .meta-pill strong {
+      color: var(--color-surface);
+    }
+
+    .ref-box {
+      background-color: var(--color-canvas);
+      border: 1px solid var(--color-muted);
+      border-left: 5px solid var(--color-primary);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+
+    .ref-box h2 {
+      margin: 0 0 6px;
+      font-size: 10.5pt;
+      color: var(--color-primary);
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px;
+      font-size: 8.8pt;
+      color: var(--color-primary);
+    }
+
+    .ref-item strong {
+      color: var(--color-primary);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--color-accent);
+      padding-bottom: 4px;
+      margin: 16px 0 10px;
+      break-after: avoid;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 12pt;
+      color: var(--color-primary);
+    }
+
+    .section-tag {
+      background-color: var(--color-accent);
+      color: var(--color-primary);
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .question-card {
+      border: 1px solid var(--color-muted);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-bottom: 10px;
+      background-color: var(--color-surface);
+      break-inside: avoid;
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .q-num {
+      font-weight: 700;
+      font-size: 9.5pt;
+      color: var(--color-primary);
+    }
+
+    .q-topic {
+      font-size: 7.6pt;
+      font-weight: 600;
+      background-color: var(--color-canvas);
+      color: var(--color-primary);
+      border: 1px solid var(--color-accent);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .q-prompt {
+      margin: 0 0 7px;
+      color: var(--color-primary);
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      font-size: 9pt;
+      color: var(--color-secondary);
+    }
+
+    .choices.wide {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .choice {
+      padding: 3px 6px;
+      border: 1px solid var(--color-accent);
+      border-radius: 5px;
+      background-color: rgba(255, 226, 254, 0.25);
+    }
+
+    .choice strong {
+      color: var(--color-primary);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 8px;
+      font-size: 8.8pt;
+    }
+
+    table.data-table th {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      padding: 4px 8px;
+      text-align: left;
+    }
+
+    table.data-table td {
+      padding: 4px 8px;
+      border-bottom: 1px solid var(--color-accent);
+      color: var(--color-primary);
+    }
+
+    table.data-table tr:nth-child(even) td {
+      background-color: rgba(255, 226, 254, 0.35);
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      font-size: 0.85em;
+      line-height: 1.05;
+      margin: 0 2px;
+    }
+
+    .frac .num {
+      border-bottom: 1px solid var(--color-primary);
+      padding: 0 3px 1px;
+    }
+
+    .frac .den {
+      padding: 1px 3px 0;
+    }
+
+    .doc-footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--color-muted);
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: var(--color-secondary);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-kicker">ACT Math 4-Week Study Plan &bull; Week 1</div>
+    <h1>Fix the Foundation: Essential Skills &amp; Modeling</h1>
+    <p>15 targeted ACT-style questions designed to raise <strong>Integrating Essential Skills</strong> (14% &rarr; 85%+) and <strong>Modeling</strong> (36% &rarr; 75%+).</p>
+    <div class="meta-bar">
+      <div class="meta-pill"><strong>Days 1–2:</strong> Ratios, Percents &amp; Conversions (Q1–Q6)</div>
+      <div class="meta-pill"><strong>Days 3–4:</strong> Averages &amp; Multi-Step Geometry (Q7–Q10)</div>
+      <div class="meta-pill"><strong>Day 5:</strong> Modeling &amp; Translation (Q11–Q15)</div>
+    </div>
+  </header>
+
+  <section class="ref-box">
+    <h2>Week 1 Quick-Reference Formulas &amp; Modeling Checklist</h2>
+    <div class="ref-grid">
+      <div class="ref-item"><strong>Percent Change:</strong> <span class="frac"><span class="num">New &minus; Old</span><span class="den">Old</span></span> &times; 100%</div>
+      <div class="ref-item"><strong>Mean (Average):</strong> Sum = Mean &times; Count</div>
+      <div class="ref-item"><strong>Unit Conversion:</strong> Cancel units diagonally (<span class="frac"><span class="num">ft</span><span class="den">1</span></span> &times; <span class="frac"><span class="num">12 in</span><span class="den">1 ft</span></span>)</div>
+      <div class="ref-item"><strong>Modeling Rule:</strong> Underline exact target (e.g., <em>2x + 1</em>, not <em>x</em>); PIN or Backsolve when variables appear in choices.</div>
+    </div>
+  </section>
+
+  <!-- PART A -->
+  <div class="section-header">
+    <h2>Part A: Ratios, Proportions, Unit Conversions &amp; Percents</h2>
+    <span class="section-tag">Days 1–2 &bull; Q1–Q6</span>
+  </div>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 1</span>
+      <span class="q-topic">Ratios &amp; Proportions</span>
+    </div>
+    <p class="q-prompt">A recipe for 18 muffins calls for 2.5 cups of flour. At this same rate, how many cups of flour are needed to make 45 muffins?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 5.0</div>
+      <div class="choice"><strong>B.</strong> 5.5</div>
+      <div class="choice"><strong>C.</strong> 6.25</div>
+      <div class="choice"><strong>D.</strong> 7.2</div>
+      <div class="choice"><strong>E.</strong> 9.0</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 2</span>
+      <span class="q-topic">Percent Change</span>
+    </div>
+    <p class="q-prompt">Last month, a graphing calculator cost $120. This month, the store raised the price to $138. By what percent did the price of the calculator increase?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 13%</div>
+      <div class="choice"><strong>G.</strong> 15%</div>
+      <div class="choice"><strong>H.</strong> 18%</div>
+      <div class="choice"><strong>J.</strong> 20%</div>
+      <div class="choice"><strong>K.</strong> 22%</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 3</span>
+      <span class="q-topic">Successive Discounts</span>
+    </div>
+    <p class="q-prompt">A jacket is originally priced at $80. It goes on sale for 25% off, and a shopper uses an additional 20% off coupon on the sale price. Before tax, what is the final price of the jacket?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> $36</div>
+      <div class="choice"><strong>B.</strong> $44</div>
+      <div class="choice"><strong>C.</strong> $48</div>
+      <div class="choice"><strong>D.</strong> $52</div>
+      <div class="choice"><strong>E.</strong> $60</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 4</span>
+      <span class="q-topic">Unit Conversion</span>
+    </div>
+    <p class="q-prompt">A cyclist rides at a constant speed of 15 miles per hour. Approximately how many feet does the cyclist travel in 10 seconds? (1 mile = 5,280 feet)</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 110</div>
+      <div class="choice"><strong>G.</strong> 180</div>
+      <div class="choice"><strong>H.</strong> 220</div>
+      <div class="choice"><strong>J.</strong> 330</div>
+      <div class="choice"><strong>K.</strong> 440</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 5</span>
+      <span class="q-topic">Scale Drawings</span>
+    </div>
+    <p class="q-prompt">On a blueprint, 0.5 inch represents 6 feet. A rectangular conference room measures 2.5 inches by 3.5 inches on the blueprint. What is the actual area of the conference room, in square feet?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 105</div>
+      <div class="choice"><strong>B.</strong> 210</div>
+      <div class="choice"><strong>C.</strong> 630</div>
+      <div class="choice"><strong>D.</strong> 1,260</div>
+      <div class="choice"><strong>E.</strong> 2,520</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 6</span>
+      <span class="q-topic">Part-to-Whole Ratio</span>
+    </div>
+    <p class="q-prompt">In a jar of 84 marbles, the ratio of red marbles to blue marbles to green marbles is 2 : 3 : 7. How many more green marbles than red marbles are in the jar?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 14</div>
+      <div class="choice"><strong>G.</strong> 21</div>
+      <div class="choice"><strong>H.</strong> 28</div>
+      <div class="choice"><strong>J.</strong> 35</div>
+      <div class="choice"><strong>K.</strong> 49</div>
+    </div>
+  </article>
+
+  <!-- PART B -->
+  <div class="section-header">
+    <h2>Part B: Averages, Basic Statistics &amp; Multi-Step Geometry</h2>
+    <span class="section-tag">Days 3–4 &bull; Q7–Q10</span>
+  </div>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 7</span>
+      <span class="q-topic">Missing Value &amp; Mean</span>
+    </div>
+    <p class="q-prompt">Maya's scores on her first 4 biology quizzes are 78, 84, 91, and 83. What score must she earn on her 5th quiz to achieve an exact mean score of 86 across all 5 quizzes?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 88</div>
+      <div class="choice"><strong>B.</strong> 90</div>
+      <div class="choice"><strong>C.</strong> 92</div>
+      <div class="choice"><strong>D.</strong> 94</div>
+      <div class="choice"><strong>E.</strong> 96</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 8</span>
+      <span class="q-topic">Median &amp; Range</span>
+    </div>
+    <p class="q-prompt">Consider the ordered data set {4, 7, 9, <i>x</i>, 15, 21}. If the median of the data set is 11, what is the range of the data set?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 13</div>
+      <div class="choice"><strong>G.</strong> 15</div>
+      <div class="choice"><strong>H.</strong> 17</div>
+      <div class="choice"><strong>J.</strong> 19</div>
+      <div class="choice"><strong>K.</strong> 21</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 9</span>
+      <span class="q-topic">Multi-Step Area</span>
+    </div>
+    <p class="q-prompt">A rectangular garden is 18 feet long and 12 feet wide. A uniform gravel path 2 feet wide is built completely around the outside of the garden. What is the area of the gravel path alone, in square feet?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 64</div>
+      <div class="choice"><strong>B.</strong> 120</div>
+      <div class="choice"><strong>C.</strong> 136</div>
+      <div class="choice"><strong>D.</strong> 216</div>
+      <div class="choice"><strong>E.</strong> 352</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 10</span>
+      <span class="q-topic">Volume &amp; Cost</span>
+    </div>
+    <p class="q-prompt">A rectangular planter box has interior dimensions of 4 feet by 2 feet by 1.5 feet. Soil is sold in bags that each hold 1.5 cubic feet and cost $6.50 per bag. How much will it cost to buy enough bags of soil to completely fill the planter box?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> $39.00</div>
+      <div class="choice"><strong>G.</strong> $45.50</div>
+      <div class="choice"><strong>H.</strong> $52.00</div>
+      <div class="choice"><strong>J.</strong> $58.50</div>
+      <div class="choice"><strong>K.</strong> $78.00</div>
+    </div>
+  </article>
+
+  <!-- PART C -->
+  <div class="section-header">
+    <h2>Part C: Modeling &amp; Word-Problem Translation</h2>
+    <span class="section-tag">Day 5 &bull; Q11–Q15</span>
+  </div>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 11</span>
+      <span class="q-topic">Translate Before Calculating</span>
+    </div>
+    <p class="q-prompt">Seven less than 3 times a number <i>n</i> is equal to 29. What is the value of 2<i>n</i> + 5?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 12</div>
+      <div class="choice"><strong>B.</strong> 17</div>
+      <div class="choice"><strong>C.</strong> 24</div>
+      <div class="choice"><strong>D.</strong> 29</div>
+      <div class="choice"><strong>E.</strong> 31</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 12</span>
+      <span class="q-topic">Plug in Numbers (PIN)</span>
+    </div>
+    <p class="q-prompt">A streaming service charges a flat monthly fee of $<i>m</i> plus $<i>r</i> for each movie rented. If Jordan rents <i>k</i> movies in a month and splits the total bill equally with 2 roommates, which expression gives Jordan's share of the bill, in dollars?</p>
+    <div class="choices wide">
+      <div class="choice"><strong>F.</strong> <span class="frac"><span class="num"><i>m</i> + <i>rk</i></span><span class="den">2</span></span></div>
+      <div class="choice"><strong>G.</strong> <span class="frac"><span class="num"><i>m</i> + <i>rk</i></span><span class="den">3</span></span></div>
+      <div class="choice"><strong>H.</strong> <i>m</i> + <span class="frac"><span class="num"><i>rk</i></span><span class="den">3</span></span></div>
+      <div class="choice"><strong>J.</strong> <span class="frac"><span class="num"><i>m</i></span><span class="den">3</span></span> + <i>rk</i></div>
+      <div class="choice"><strong>K.</strong> 3(<i>m</i> + <i>rk</i>)</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 13</span>
+      <span class="q-topic">Define Variables &amp; System</span>
+    </div>
+    <p class="q-prompt">At a school play, adult tickets cost $9 and student tickets cost $5. A total of 140 tickets were sold for $980. How many student tickets were sold?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 55</div>
+      <div class="choice"><strong>B.</strong> 60</div>
+      <div class="choice"><strong>C.</strong> 70</div>
+      <div class="choice"><strong>D.</strong> 75</div>
+      <div class="choice"><strong>E.</strong> 85</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 14</span>
+      <span class="q-topic">Backsolve / Weighted Rate</span>
+    </div>
+    <p class="q-prompt">A car rental company charges $35 per day plus $0.20 per mile driven. If a customer rents a car for 3 days and pays a total of $149 before tax, how many miles did the customer drive?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 180</div>
+      <div class="choice"><strong>G.</strong> 200</div>
+      <div class="choice"><strong>H.</strong> 220</div>
+      <div class="choice"><strong>J.</strong> 240</div>
+      <div class="choice"><strong>K.</strong> 260</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 15</span>
+      <span class="q-topic">Read Charts &amp; Tables First</span>
+    </div>
+    <p class="q-prompt">The table below shows the number of hours 4 students studied and their quiz scores. Based on a linear model of these data, if a student studies 5 hours, what is the closest predicted quiz score?</p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Hours Studied (<i>x</i>)</th>
+          <th>1</th>
+          <th>2</th>
+          <th>3</th>
+          <th>4</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Quiz Score (<i>y</i>)</strong></td>
+          <td>64</td>
+          <td>71</td>
+          <td>78</td>
+          <td>85</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 88</div>
+      <div class="choice"><strong>B.</strong> 90</div>
+      <div class="choice"><strong>C.</strong> 92</div>
+      <div class="choice"><strong>D.</strong> 94</div>
+      <div class="choice"><strong>E.</strong> 96</div>
+    </div>
+  </article>
+
+  <footer class="doc-footer">
+    <span>Week 1 Practice Packet &bull; Integrating Essential Skills &amp; Modeling</span>
+    <span>Check your answers in <strong>week-1-answer-key.pdf</strong></span>
+  </footer>
+</body>
+</html>

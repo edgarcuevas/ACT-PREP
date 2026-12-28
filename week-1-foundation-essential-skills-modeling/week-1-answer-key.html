@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 1 Answer Key &amp; Explanations</title>
+  <style>
+    :root {
+      --color-primary: #273c2c;
+      --color-secondary: #626868;
+      --color-muted: #939196;
+      --color-accent: #d3c1d2;
+      --color-canvas: #ffe2fe;
+      --color-surface: #ffffff;
+    }
+
+    @page {
+      size: letter;
+      margin: 0.55in 0.6in 0.6in;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 9.8pt;
+      line-height: 1.48;
+      color: var(--color-primary);
+      background-color: var(--color-surface);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .hero {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      padding: 16px 20px;
+      border-radius: 10px;
+      border-bottom: 4px solid var(--color-accent);
+      margin-bottom: 14px;
+    }
+
+    .hero-kicker {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 16pt;
+      line-height: 1.2;
+      color: var(--color-canvas);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 9.2pt;
+      color: var(--color-surface);
+    }
+
+    h2 {
+      font-size: 12pt;
+      color: var(--color-primary);
+      border-bottom: 2px solid var(--color-accent);
+      padding-bottom: 4px;
+      margin: 14px 0 10px;
+      break-after: avoid;
+    }
+
+    /* Quick Answer Grid */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+
+    .quick-cell {
+      border: 1px solid var(--color-muted);
+      border-radius: 6px;
+      padding: 5px 8px;
+      background-color: var(--color-canvas);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9pt;
+    }
+
+    .quick-cell .q-id {
+      color: var(--color-secondary);
+      font-weight: 600;
+    }
+
+    .quick-cell .ans {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 8.5pt;
+    }
+
+    /* Solution Cards */
+    .solution-card {
+      border: 1px solid var(--color-muted);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 8px;
+      padding: 9px 13px;
+      margin-bottom: 9px;
+      background-color: var(--color-surface);
+      break-inside: avoid;
+    }
+
+    .sol-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .sol-title {
+      font-weight: 700;
+      color: var(--color-primary);
+      font-size: 9.8pt;
+    }
+
+    .sol-badges {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge-topic {
+      background-color: var(--color-accent);
+      color: var(--color-primary);
+      font-size: 7.5pt;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .badge-ans {
+      background-color: var(--color-primary);
+      color: var(--color-canvas);
+      font-size: 8pt;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+
+    .sol-body {
+      margin: 0;
+      color: var(--color-secondary);
+      font-size: 9.2pt;
+    }
+
+    .sol-body strong {
+      color: var(--color-primary);
+    }
+
+    .trap-note {
+      margin-top: 5px;
+      padding: 4px 8px;
+      background-color: var(--color-canvas);
+      border-radius: 5px;
+      font-size: 8.5pt;
+      color: var(--color-primary);
+    }
+
+    .doc-footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--color-muted);
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: var(--color-secondary);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-kicker">ACT Math 4-Week Study Plan &bull; Week 1</div>
+    <h1>Answer Key &amp; Worked Explanations</h1>
+    <p>Use this key to grade <strong>Week 1 Practice Packet</strong> and log any missed questions as a <em>Content Gap</em>, <em>Modeling/Setup Error</em>, or <em>Silly Mistake</em>.</p>
+  </header>
+
+  <h2>Quick-Check Answer Grid</h2>
+  <div class="quick-grid">
+    <div class="quick-cell"><span class="q-id">Q1</span><span class="ans">C</span></div>
+    <div class="quick-cell"><span class="q-id">Q2</span><span class="ans">G</span></div>
+    <div class="quick-cell"><span class="q-id">Q3</span><span class="ans">C</span></div>
+    <div class="quick-cell"><span class="q-id">Q4</span><span class="ans">H</span></div>
+    <div class="quick-cell"><span class="q-id">Q5</span><span class="ans">D</span></div>
+    <div class="quick-cell"><span class="q-id">Q6</span><span class="ans">J</span></div>
+    <div class="quick-cell"><span class="q-id">Q7</span><span class="ans">D</span></div>
+    <div class="quick-cell"><span class="q-id">Q8</span><span class="ans">H</span></div>
+    <div class="quick-cell"><span class="q-id">Q9</span><span class="ans">C</span></div>
+    <div class="quick-cell"><span class="q-id">Q10</span><span class="ans">H</span></div>
+    <div class="quick-cell"><span class="q-id">Q11</span><span class="ans">D</span></div>
+    <div class="quick-cell"><span class="q-id">Q12</span><span class="ans">G</span></div>
+    <div class="quick-cell"><span class="q-id">Q13</span><span class="ans">C</span></div>
+    <div class="quick-cell"><span class="q-id">Q14</span><span class="ans">H</span></div>
+    <div class="quick-cell"><span class="q-id">Q15</span><span class="ans">C</span></div>
+  </div>
+
+  <h2>Part A: Ratios, Proportions, Unit Conversions &amp; Percents</h2>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 1</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Ratios &amp; Proportions</span>
+        <span class="badge-ans">Answer: C (6.25)</span>
+      </div>
+    </div>
+    <p class="sol-body">Set up a proportion: <strong>2.5 / 18 = x / 45</strong>. Since 45 / 18 = 2.5, multiply 2.5 &times; 2.5 = <strong>6.25</strong> cups.</p>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 2</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Percent Change</span>
+        <span class="badge-ans">Answer: G (15%)</span>
+      </div>
+    </div>
+    <p class="sol-body">Percent increase = (New &minus; Old) / Old &times; 100% = (138 &minus; 120) / 120 &times; 100% = 18 / 120 &times; 100% = 0.15 &times; 100% = <strong>15%</strong>.</p>
+    <div class="trap-note"><strong>Common Trap:</strong> Choice H (18%) is the dollar difference ($18), not the percent increase.</div>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 3</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Successive Discounts</span>
+        <span class="badge-ans">Answer: C ($48)</span>
+      </div>
+    </div>
+    <p class="sol-body">Apply discounts one at a time: 25% off $80 leaves $80 &times; 0.75 = $60. Then 20% off $60 leaves $60 &times; 0.80 = <strong>$48</strong>.</p>
+    <div class="trap-note"><strong>Common Trap:</strong> Do not add 25% + 20% = 45% off ($44, choice B). Successive percents multiply, not add.</div>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 4</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Unit Conversion</span>
+        <span class="badge-ans">Answer: H (220)</span>
+      </div>
+    </div>
+    <p class="sol-body">Convert 15 mph to feet per second: (15 &times; 5,280 ft) / 3,600 sec = 79,200 / 3,600 = 22 ft/sec. In 10 seconds: 22 &times; 10 = <strong>220</strong> feet.</p>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 5</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Scale Drawings</span>
+        <span class="badge-ans">Answer: D (1,260)</span>
+      </div>
+    </div>
+    <p class="sol-body">If 0.5 in = 6 ft, then 1 in = 12 ft. Actual dimensions: (2.5 &times; 12) = 30 ft and (3.5 &times; 12) = 42 ft. Area = 30 &times; 42 = <strong>1,260</strong> sq ft.</p>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 6</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Part-to-Whole Ratio</span>
+        <span class="badge-ans">Answer: J (35)</span>
+      </div>
+    </div>
+    <p class="sol-body">Total ratio parts = 2 + 3 + 7 = 12 parts. Each part = 84 / 12 = 7 marbles. Green &minus; Red = (7 &minus; 2) = 5 parts &rarr; 5 &times; 7 = <strong>35</strong> marbles.</p>
+  </article>
+
+  <h2>Part B: Averages, Basic Statistics &amp; Multi-Step Geometry</h2>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 7</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Missing Value &amp; Mean</span>
+        <span class="badge-ans">Answer: D (94)</span>
+      </div>
+    </div>
+    <p class="sol-body">Target sum for 5 quizzes = 86 &times; 5 = 430. Current sum of 4 quizzes = 78 + 84 + 91 + 83 = 336. Needed 5th score = 430 &minus; 336 = <strong>94</strong>.</p>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 8</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Median &amp; Range</span>
+        <span class="badge-ans">Answer: H (17)</span>
+      </div>
+    </div>
+    <p class="sol-body">For 6 ordered numbers, the median is the average of the 3rd and 4th terms: (9 + x) / 2 = 11 &rarr; x = 13. The question asks for the <strong>range</strong>: 21 &minus; 4 = <strong>17</strong>.</p>
+    <div class="trap-note"><strong>Common Trap:</strong> Choice F (13) is <em>x</em>, not the range!</div>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 9</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Multi-Step Area</span>
+        <span class="badge-ans">Answer: C (136)</span>
+      </div>
+    </div>
+    <p class="sol-body">A 2-ft path on all sides adds 4 ft to both length and width: outer dimensions are 22 ft by 16 ft. Outer area = 22 &times; 16 = 352. Garden area = 18 &times; 12 = 216. Path area = 352 &minus; 216 = <strong>136</strong> sq ft.</p>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 10</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Volume &amp; Cost</span>
+        <span class="badge-ans">Answer: H ($52.00)</span>
+      </div>
+    </div>
+    <p class="sol-body">Volume = 4 &times; 2 &times; 1.5 = 12 cu ft. Bags needed = 12 / 1.5 = 8 bags. Total cost = 8 &times; $6.50 = <strong>$52.00</strong>.</p>
+  </article>
+
+  <h2>Part C: Modeling &amp; Word-Problem Translation</h2>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 11</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Translate Before Calculating</span>
+        <span class="badge-ans">Answer: D (29)</span>
+      </div>
+    </div>
+    <p class="sol-body">"Seven less than 3 times <em>n</em> is 29" translates to 3<em>n</em> &minus; 7 = 29 &rarr; 3<em>n</em> = 36 &rarr; <em>n</em> = 12. Then 2<em>n</em> + 5 = 2(12) + 5 = <strong>29</strong>.</p>
+    <div class="trap-note"><strong>Common Trap:</strong> Choice A (12) is <em>n</em>, not 2<em>n</em> + 5. Always underline the exact expression asked!</div>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 12</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Plug in Numbers (PIN)</span>
+        <span class="badge-ans">Answer: G</span>
+      </div>
+    </div>
+    <p class="sol-body">Jordan + 2 roommates = <strong>3 people total</strong>. Total bill = <em>m</em> + <em>rk</em>, so each person pays <strong>(<em>m</em> + <em>rk</em>) / 3</strong>. With PIN (<em>m</em> = 10, <em>r</em> = 4, <em>k</em> = 2): total = $18, share = $6. Only G gives 18/3 = 6.</p>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 13</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Define Variables &amp; System</span>
+        <span class="badge-ans">Answer: C (70)</span>
+      </div>
+    </div>
+    <p class="sol-body">Let <em>a</em> = adult tickets, <em>s</em> = student tickets. Then <em>a</em> + <em>s</em> = 140 &rarr; <em>a</em> = 140 &minus; <em>s</em>. Substitute into 9<em>a</em> + 5<em>s</em> = 980: 9(140 &minus; <em>s</em>) + 5<em>s</em> = 980 &rarr; 1,260 &minus; 4<em>s</em> = 980 &rarr; 4<em>s</em> = 280 &rarr; <strong><em>s</em> = 70</strong>.</p>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 14</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Backsolve / Weighted Rate</span>
+        <span class="badge-ans">Answer: H (220)</span>
+      </div>
+    </div>
+    <p class="sol-body">3 days at $35/day = $105. Remaining mileage charge = $149 &minus; $105 = $44. Miles driven = 44 / 0.20 = <strong>220</strong> miles.</p>
+  </article>
+
+  <article class="solution-card">
+    <div class="sol-header">
+      <span class="sol-title">Question 15</span>
+      <div class="sol-badges">
+        <span class="badge-topic">Read Charts &amp; Tables First</span>
+        <span class="badge-ans">Answer: C (92)</span>
+      </div>
+    </div>
+    <p class="sol-body">Each additional hour studied increases the quiz score by +7 points (64 &rarr; 71 &rarr; 78 &rarr; 85). For 5 hours: 85 + 7 = <strong>92</strong>.</p>
+  </article>
+
+  <footer class="doc-footer">
+    <span>Week 1 Answer Key &bull; Integrating Essential Skills &amp; Modeling</span>
+    <span>Next: Log missed questions before moving to Week 2</span>
+  </footer>
+</body>
+</html>

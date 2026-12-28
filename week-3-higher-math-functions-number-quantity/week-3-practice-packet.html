@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 3 Practice Packet — Functions, Number &amp; Quantity &amp; Geometry</title>
+  <style>
+    :root {
+      --color-primary: #273c2c;
+      --color-secondary: #626868;
+      --color-muted: #939196;
+      --color-accent: #d3c1d2;
+      --color-canvas: #ffe2fe;
+      --color-surface: #ffffff;
+    }
+
+    @page {
+      size: letter;
+      margin: 0.55in 0.6in 0.6in;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.48;
+      color: var(--color-primary);
+      background-color: var(--color-surface);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .hero {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      padding: 16px 20px;
+      border-radius: 10px;
+      border-bottom: 4px solid var(--color-accent);
+      margin-bottom: 14px;
+    }
+
+    .hero-kicker {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 16pt;
+      line-height: 1.2;
+      color: var(--color-canvas);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 9.2pt;
+      color: var(--color-surface);
+    }
+
+    .meta-bar {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      background-color: rgba(255, 226, 254, 0.14);
+      border: 1px solid var(--color-accent);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 8.4pt;
+      color: var(--color-canvas);
+    }
+
+    .meta-pill strong {
+      color: var(--color-surface);
+    }
+
+    .ref-box {
+      background-color: var(--color-canvas);
+      border: 1px solid var(--color-muted);
+      border-left: 5px solid var(--color-primary);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+
+    .ref-box h2 {
+      margin: 0 0 6px;
+      font-size: 10.5pt;
+      color: var(--color-primary);
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px;
+      font-size: 8.8pt;
+      color: var(--color-primary);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--color-accent);
+      padding-bottom: 4px;
+      margin: 16px 0 10px;
+      break-after: avoid;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 12pt;
+      color: var(--color-primary);
+    }
+
+    .section-tag {
+      background-color: var(--color-accent);
+      color: var(--color-primary);
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .question-card {
+      border: 1px solid var(--color-muted);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-bottom: 10px;
+      background-color: var(--color-surface);
+      break-inside: avoid;
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .q-num {
+      font-weight: 700;
+      font-size: 9.5pt;
+      color: var(--color-primary);
+    }
+
+    .q-topic {
+      font-size: 7.6pt;
+      font-weight: 600;
+      background-color: var(--color-canvas);
+      color: var(--color-primary);
+      border: 1px solid var(--color-accent);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .q-prompt {
+      margin: 0 0 7px;
+      color: var(--color-primary);
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      font-size: 9pt;
+      color: var(--color-secondary);
+    }
+
+    .choices.wide {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .choice {
+      padding: 3px 6px;
+      border: 1px solid var(--color-accent);
+      border-radius: 5px;
+      background-color: rgba(255, 226, 254, 0.25);
+    }
+
+    .choice strong {
+      color: var(--color-primary);
+    }
+
+    .matrix {
+      display: inline-grid;
+      grid-template-columns: auto auto;
+      gap: 2px 10px;
+      border-left: 2px solid var(--color-primary);
+      border-right: 2px solid var(--color-primary);
+      padding: 2px 8px;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 9pt;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      font-size: 0.85em;
+      line-height: 1.05;
+      margin: 0 2px;
+    }
+
+    .frac .num {
+      border-bottom: 1px solid var(--color-primary);
+      padding: 0 3px 1px;
+    }
+
+    .frac .den {
+      padding: 1px 3px 0;
+    }
+
+    .doc-footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--color-muted);
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: var(--color-secondary);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-kicker">ACT Math 4-Week Study Plan &bull; Week 3</div>
+    <h1>Higher Math Polish: Functions, Number &amp; Quantity + Geometry</h1>
+    <p>15 targeted ACT-style questions designed to raise <strong>Functions</strong> (50% &rarr; 75%+), <strong>Number &amp; Quantity</strong> (67% &rarr; 90%+), and maintain <strong>Geometry</strong> (100%).</p>
+    <div class="meta-bar">
+      <div class="meta-pill"><strong>Days 1–3:</strong> Functions, Domain/Range &amp; Shifts (Q1–Q7)</div>
+      <div class="meta-pill"><strong>Day 4:</strong> Exponents, Matrices &amp; Complex Numbers (Q8–Q11)</div>
+      <div class="meta-pill"><strong>Day 5:</strong> Timed Geometry &amp; Mixed Mini-Section (Q12–Q15)</div>
+    </div>
+  </header>
+
+  <section class="ref-box">
+    <h2>Week 3 Quick-Reference Formulas &amp; Rules</h2>
+    <div class="ref-grid">
+      <div class="ref-item"><strong>Graph Shifts:</strong> <i>f</i>(<i>x</i> &minus; <i>h</i>) + <i>k</i> shifts right <i>h</i>, up <i>k</i>; &minus;<i>f</i>(<i>x</i>) reflects over <i>x</i>-axis.</div>
+      <div class="ref-item"><strong>Domain Restrictions:</strong> Denominator &ne; 0; even-root radicand &ge; 0.</div>
+      <div class="ref-item"><strong>Exponents &amp; <i>i</i>:</strong> <i>a</i><sup><i>m</i></sup>&middot;<i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i>+<i>n</i></sup>; <i>a</i><sup>&minus;<i>n</i></sup> = 1/<i>a</i><sup><i>n</i></sup>; <i>i</i><sup>2</sup> = &minus;1.</div>
+      <div class="ref-item"><strong>Geometry Maintenance:</strong> 30-60-90 (1 : &radic;3 : 2); Circle (<i>x</i>&minus;<i>h</i>)<sup>2</sup> + (<i>y</i>&minus;<i>k</i>)<sup>2</sup> = <i>r</i><sup>2</sup>.</div>
+    </div>
+  </section>
+
+  <!-- PART A -->
+  <div class="section-header">
+    <h2>Part A: Function Notation, Domain/Range &amp; Transformations</h2>
+    <span class="section-tag">Days 1–3 &bull; Q1–Q7</span>
+  </div>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 1</span>
+      <span class="q-topic">Function Evaluation</span>
+    </div>
+    <p class="q-prompt">If <i>f</i>(<i>x</i>) = 2<i>x</i><sup>2</sup> &minus; 3<i>x</i> + 5, what is the value of <i>f</i>(&minus;2)?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> &minus;9</div>
+      <div class="choice"><strong>B.</strong> 7</div>
+      <div class="choice"><strong>C.</strong> 15</div>
+      <div class="choice"><strong>D.</strong> 19</div>
+      <div class="choice"><strong>E.</strong> 27</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 2</span>
+      <span class="q-topic">Composite Functions</span>
+    </div>
+    <p class="q-prompt">Let <i>f</i>(<i>x</i>) = 3<i>x</i> &minus; 4 and <i>g</i>(<i>x</i>) = <i>x</i><sup>2</sup> + 1. What is the value of <i>f</i>(<i>g</i>(2))?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 5</div>
+      <div class="choice"><strong>G.</strong> 11</div>
+      <div class="choice"><strong>H.</strong> 13</div>
+      <div class="choice"><strong>J.</strong> 17</div>
+      <div class="choice"><strong>K.</strong> 23</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 3</span>
+      <span class="q-topic">Domain Restrictions</span>
+    </div>
+    <p class="q-prompt">What is the domain of the real-valued function <i>h</i>(<i>x</i>) = <span class="frac"><span class="num">&radic;(<i>x</i> &minus; 3)</span><span class="den"><i>x</i> &minus; 7</span></span>?</p>
+    <div class="choices wide">
+      <div class="choice"><strong>A.</strong> All real numbers except <i>x</i> = 7</div>
+      <div class="choice"><strong>B.</strong> <i>x</i> &ge; 3</div>
+      <div class="choice"><strong>C.</strong> <i>x</i> &gt; 3 and <i>x</i> &ne; 7</div>
+      <div class="choice"><strong>D.</strong> <i>x</i> &ge; 3 and <i>x</i> &ne; 7</div>
+      <div class="choice"><strong>E.</strong> <i>x</i> &ge; 7</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 4</span>
+      <span class="q-topic">Graph Transformations</span>
+    </div>
+    <p class="q-prompt">The graph of <i>y</i> = <i>f</i>(<i>x</i>) has a vertex at (2, &minus;5). What are the coordinates of the vertex of <i>y</i> = <i>f</i>(<i>x</i> &minus; 4) + 3?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> (&minus;2, &minus;2)</div>
+      <div class="choice"><strong>G.</strong> (&minus;2, &minus;8)</div>
+      <div class="choice"><strong>H.</strong> (6, &minus;8)</div>
+      <div class="choice"><strong>J.</strong> (6, &minus;2)</div>
+      <div class="choice"><strong>K.</strong> (5, &minus;9)</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 5</span>
+      <span class="q-topic">Reflections</span>
+    </div>
+    <p class="q-prompt">If the point (&minus;3, 8) lies on the graph of <i>y</i> = <i>g</i>(<i>x</i>), which point must lie on the graph of <i>y</i> = &minus;<i>g</i>(<i>x</i>)?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> (3, 8)</div>
+      <div class="choice"><strong>B.</strong> (&minus;3, &minus;8)</div>
+      <div class="choice"><strong>C.</strong> (3, &minus;8)</div>
+      <div class="choice"><strong>D.</strong> (8, &minus;3)</div>
+      <div class="choice"><strong>E.</strong> (&minus;8, 3)</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 6</span>
+      <span class="q-topic">Inverse Functions</span>
+    </div>
+    <p class="q-prompt">If <i>f</i>(<i>x</i>) = 4<i>x</i> &minus; 9, what is <i>f</i><sup>&minus;1</sup>(11)?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 0.5</div>
+      <div class="choice"><strong>G.</strong> 5</div>
+      <div class="choice"><strong>H.</strong> 20</div>
+      <div class="choice"><strong>J.</strong> 35</div>
+      <div class="choice"><strong>K.</strong> 53</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 7</span>
+      <span class="q-topic">Exponential Growth Function</span>
+    </div>
+    <p class="q-prompt">A bacteria population doubles every 3 hours. If there are initially 500 bacteria, which function models the population <i>P</i>(<i>t</i>) after <i>t</i> hours?</p>
+    <div class="choices wide">
+      <div class="choice"><strong>A.</strong> <i>P</i>(<i>t</i>) = 500(2)<sup>3<i>t</i></sup></div>
+      <div class="choice"><strong>B.</strong> <i>P</i>(<i>t</i>) = 500(2)<sup><i>t</i>/3</sup></div>
+      <div class="choice"><strong>C.</strong> <i>P</i>(<i>t</i>) = 500(3)<sup><i>t</i>/2</sup></div>
+      <div class="choice"><strong>D.</strong> <i>P</i>(<i>t</i>) = 500 + 2(3<i>t</i>)</div>
+      <div class="choice"><strong>E.</strong> <i>P</i>(<i>t</i>) = 1,000<sup><i>t</i>/3</sup></div>
+    </div>
+  </article>
+
+  <!-- PART B -->
+  <div class="section-header">
+    <h2>Part B: Exponents, Matrices &amp; Complex Numbers</h2>
+    <span class="section-tag">Day 4 &bull; Q8–Q11</span>
+  </div>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 8</span>
+      <span class="q-topic">Exponent Rules</span>
+    </div>
+    <p class="q-prompt">For all nonzero <i>x</i> and <i>y</i>, which expression is equivalent to <span class="frac"><span class="num">(3<i>x</i><sup>4</sup><i>y</i><sup>&minus;2</sup>)<sup>2</sup></span><span class="den"><i>x</i><sup>3</sup><i>y</i></span></span>?</p>
+    <div class="choices wide">
+      <div class="choice"><strong>F.</strong> <span class="frac"><span class="num">6<i>x</i><sup>5</sup></span><span class="den"><i>y</i><sup>5</sup></span></span></div>
+      <div class="choice"><strong>G.</strong> <span class="frac"><span class="num">9<i>x</i><sup>5</sup></span><span class="den"><i>y</i><sup>5</sup></span></span></div>
+      <div class="choice"><strong>H.</strong> <span class="frac"><span class="num">9<i>x</i><sup>5</sup></span><span class="den"><i>y</i><sup>3</sup></span></span></div>
+      <div class="choice"><strong>J.</strong> 9<i>x</i><sup>5</sup><i>y</i><sup>3</sup></div>
+      <div class="choice"><strong>K.</strong> <span class="frac"><span class="num">9<i>x</i><sup>11</sup></span><span class="den"><i>y</i><sup>5</sup></span></span></div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 9</span>
+      <span class="q-topic">Fractional Exponents</span>
+    </div>
+    <p class="q-prompt">What is the value of 27<sup>2/3</sup> + 16<sup>&minus;1/2</sup>?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 8<span class="frac"><span class="num">3</span><span class="den">4</span></span></div>
+      <div class="choice"><strong>B.</strong> 9<span class="frac"><span class="num">1</span><span class="den">4</span></span></div>
+      <div class="choice"><strong>C.</strong> 9<span class="frac"><span class="num">1</span><span class="den">2</span></span></div>
+      <div class="choice"><strong>D.</strong> 13</div>
+      <div class="choice"><strong>E.</strong> 18<span class="frac"><span class="num">1</span><span class="den">4</span></span></div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 10</span>
+      <span class="q-topic">Matrix Operations</span>
+    </div>
+    <p class="q-prompt">
+      Let <i>A</i> = <span class="matrix"><span>3</span><span>&minus;1</span><span>4</span><span>2</span></span> and <i>B</i> = <span class="matrix"><span>1</span><span>5</span><span>&minus;2</span><span>6</span></span>. What is the entry in row 2, column 1 of 2<i>A</i> &minus; <i>B</i>?
+    </p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> &minus;7</div>
+      <div class="choice"><strong>G.</strong> 2</div>
+      <div class="choice"><strong>H.</strong> 6</div>
+      <div class="choice"><strong>J.</strong> 10</div>
+      <div class="choice"><strong>K.</strong> 12</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 11</span>
+      <span class="q-topic">Complex Numbers</span>
+    </div>
+    <p class="q-prompt">In the complex numbers, where <i>i</i><sup>2</sup> = &minus;1, what is the product (3 + 2<i>i</i>)(4 &minus; 5<i>i</i>)?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 2 &minus; 7<i>i</i></div>
+      <div class="choice"><strong>B.</strong> 12 &minus; 10<i>i</i></div>
+      <div class="choice"><strong>C.</strong> 22 &minus; 7<i>i</i></div>
+      <div class="choice"><strong>D.</strong> 22 + 7<i>i</i></div>
+      <div class="choice"><strong>E.</strong> 22 &minus; 23<i>i</i></div>
+    </div>
+  </article>
+
+  <!-- PART C -->
+  <div class="section-header">
+    <h2>Part C: Timed Geometry Maintenance &amp; Mixed Mini-Section</h2>
+    <span class="section-tag">Day 5 &bull; Q12–Q15</span>
+  </div>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 12</span>
+      <span class="q-topic">Special Right Triangles</span>
+    </div>
+    <p class="q-prompt">In a 30&deg;-60&deg;-90&deg; right triangle, the hypotenuse has length 14 cm. What is the length of the longer leg, in centimeters?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 7</div>
+      <div class="choice"><strong>G.</strong> 7&radic;2</div>
+      <div class="choice"><strong>H.</strong> 7&radic;3</div>
+      <div class="choice"><strong>J.</strong> 14&radic;3</div>
+      <div class="choice"><strong>K.</strong> 28</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 13</span>
+      <span class="q-topic">Circle Equation</span>
+    </div>
+    <p class="q-prompt">A circle in the standard (<i>x</i>, <i>y</i>) coordinate plane has equation (<i>x</i> + 5)<sup>2</sup> + (<i>y</i> &minus; 2)<sup>2</sup> = 49. What are its center and radius?</p>
+    <div class="choices wide">
+      <div class="choice"><strong>A.</strong> Center (5, &minus;2), radius 7</div>
+      <div class="choice"><strong>B.</strong> Center (&minus;5, 2), radius 7</div>
+      <div class="choice"><strong>C.</strong> Center (&minus;5, 2), radius 49</div>
+      <div class="choice"><strong>D.</strong> Center (5, &minus;2), radius 49</div>
+      <div class="choice"><strong>E.</strong> Center (&minus;2, 5), radius 7</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 14</span>
+      <span class="q-topic">Right Triangle Trigonometry</span>
+    </div>
+    <p class="q-prompt">In right triangle <i>ABC</i> with right angle at <i>C</i>, sin <i>A</i> = <span class="frac"><span class="num">5</span><span class="den">13</span></span>. What is the value of tan <i>A</i>?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> <span class="frac"><span class="num">5</span><span class="den">12</span></span></div>
+      <div class="choice"><strong>G.</strong> <span class="frac"><span class="num">12</span><span class="den">13</span></span></div>
+      <div class="choice"><strong>H.</strong> <span class="frac"><span class="num">12</span><span class="den">5</span></span></div>
+      <div class="choice"><strong>J.</strong> <span class="frac"><span class="num">13</span><span class="den">12</span></span></div>
+      <div class="choice"><strong>K.</strong> <span class="frac"><span class="num">5</span><span class="den">13</span></span></div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 15</span>
+      <span class="q-topic">Coordinate Geometry</span>
+    </div>
+    <p class="q-prompt">What is the distance between the points (&minus;2, 3) and (4, &minus;5) in the standard (<i>x</i>, <i>y</i>) coordinate plane?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 6</div>
+      <div class="choice"><strong>B.</strong> 8</div>
+      <div class="choice"><strong>C.</strong> 10</div>
+      <div class="choice"><strong>D.</strong> 12</div>
+      <div class="choice"><strong>E.</strong> 14</div>
+    </div>
+  </article>
+
+  <footer class="doc-footer">
+    <span>Week 3 Practice Packet &bull; Functions, Number &amp; Quantity &amp; Geometry</span>
+    <span>Check your answers in <strong>week-3-answer-key.pdf</strong></span>
+  </footer>
+</body>
+</html>

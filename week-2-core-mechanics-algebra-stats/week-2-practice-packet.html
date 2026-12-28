@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 2 Practice Packet — Algebra &amp; Statistics/Probability</title>
+  <style>
+    :root {
+      --color-primary: #273c2c;
+      --color-secondary: #626868;
+      --color-muted: #939196;
+      --color-accent: #d3c1d2;
+      --color-canvas: #ffe2fe;
+      --color-surface: #ffffff;
+    }
+
+    @page {
+      size: letter;
+      margin: 0.55in 0.6in 0.6in;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.48;
+      color: var(--color-primary);
+      background-color: var(--color-surface);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .hero {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      padding: 16px 20px;
+      border-radius: 10px;
+      border-bottom: 4px solid var(--color-accent);
+      margin-bottom: 14px;
+    }
+
+    .hero-kicker {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 16pt;
+      line-height: 1.2;
+      color: var(--color-canvas);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 9.2pt;
+      color: var(--color-surface);
+    }
+
+    .meta-bar {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      background-color: rgba(255, 226, 254, 0.14);
+      border: 1px solid var(--color-accent);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 8.4pt;
+      color: var(--color-canvas);
+    }
+
+    .meta-pill strong {
+      color: var(--color-surface);
+    }
+
+    .ref-box {
+      background-color: var(--color-canvas);
+      border: 1px solid var(--color-muted);
+      border-left: 5px solid var(--color-primary);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+
+    .ref-box h2 {
+      margin: 0 0 6px;
+      font-size: 10.5pt;
+      color: var(--color-primary);
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px;
+      font-size: 8.8pt;
+      color: var(--color-primary);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--color-accent);
+      padding-bottom: 4px;
+      margin: 16px 0 10px;
+      break-after: avoid;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 12pt;
+      color: var(--color-primary);
+    }
+
+    .section-tag {
+      background-color: var(--color-accent);
+      color: var(--color-primary);
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .question-card {
+      border: 1px solid var(--color-muted);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-bottom: 10px;
+      background-color: var(--color-surface);
+      break-inside: avoid;
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .q-num {
+      font-weight: 700;
+      font-size: 9.5pt;
+      color: var(--color-primary);
+    }
+
+    .q-topic {
+      font-size: 7.6pt;
+      font-weight: 600;
+      background-color: var(--color-canvas);
+      color: var(--color-primary);
+      border: 1px solid var(--color-accent);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .q-prompt {
+      margin: 0 0 7px;
+      color: var(--color-primary);
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      font-size: 9pt;
+      color: var(--color-secondary);
+    }
+
+    .choices.wide {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .choice {
+      padding: 3px 6px;
+      border: 1px solid var(--color-accent);
+      border-radius: 5px;
+      background-color: rgba(255, 226, 254, 0.25);
+    }
+
+    .choice strong {
+      color: var(--color-primary);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 8px;
+      font-size: 8.8pt;
+    }
+
+    table.data-table th {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      padding: 4px 8px;
+      text-align: left;
+    }
+
+    table.data-table td {
+      padding: 4px 8px;
+      border-bottom: 1px solid var(--color-accent);
+      color: var(--color-primary);
+    }
+
+    table.data-table tr:nth-child(even) td {
+      background-color: rgba(255, 226, 254, 0.35);
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      font-size: 0.85em;
+      line-height: 1.05;
+      margin: 0 2px;
+    }
+
+    .frac .num {
+      border-bottom: 1px solid var(--color-primary);
+      padding: 0 3px 1px;
+    }
+
+    .frac .den {
+      padding: 1px 3px 0;
+    }
+
+    .doc-footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--color-muted);
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: var(--color-secondary);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-kicker">ACT Math 4-Week Study Plan &bull; Week 2</div>
+    <h1>Core Mechanics: Algebra &amp; Statistics/Probability</h1>
+    <p>15 targeted ACT-style questions designed to raise <strong>Algebra</strong> (43% &rarr; 80%+) and <strong>Statistics &amp; Probability</strong> (33% &rarr; 80%+).</p>
+    <div class="meta-bar">
+      <div class="meta-pill"><strong>Days 1–2:</strong> Linear Equations, Inequalities &amp; Systems (Q1–Q5)</div>
+      <div class="meta-pill"><strong>Day 3:</strong> Quadratics, Rational &amp; Radical Expressions (Q6–Q9)</div>
+      <div class="meta-pill"><strong>Days 4–5:</strong> Probability, Counting &amp; Data (Q10–Q15)</div>
+    </div>
+  </header>
+
+  <section class="ref-box">
+    <h2>Week 2 Quick-Reference Formulas &amp; Rules</h2>
+    <div class="ref-grid">
+      <div class="ref-item"><strong>Slope-Intercept:</strong> <i>y</i> = <i>mx</i> + <i>b</i>; flip &lt; or &gt; when &times;/&divide; by a negative.</div>
+      <div class="ref-item"><strong>Quadratic Formula:</strong> <i>x</i> = <span class="frac"><span class="num">&minus;<i>b</i> &plusmn; &radic;(<i>b</i><sup>2</sup> &minus; 4<i>ac</i>)</span><span class="den">2<i>a</i></span></span></div>
+      <div class="ref-item"><strong>Probability Rules:</strong> "AND" = multiply; "OR" = add (subtract overlap).</div>
+      <div class="ref-item"><strong>Counting:</strong> Permutations (order matters) vs. Combinations (order does not).</div>
+    </div>
+  </section>
+
+  <!-- PART A -->
+  <div class="section-header">
+    <h2>Part A: Linear Equations, Inequalities &amp; Systems</h2>
+    <span class="section-tag">Days 1–2 &bull; Q1–Q5</span>
+  </div>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 1</span>
+      <span class="q-topic">Linear Equations</span>
+    </div>
+    <p class="q-prompt">If 3(2<i>x</i> &minus; 5) + 4 = 5<i>x</i> &minus; 3, what is the value of <i>x</i>?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> &minus;8</div>
+      <div class="choice"><strong>B.</strong> 2</div>
+      <div class="choice"><strong>C.</strong> 8</div>
+      <div class="choice"><strong>D.</strong> 11</div>
+      <div class="choice"><strong>E.</strong> 14</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 2</span>
+      <span class="q-topic">Linear Inequalities</span>
+    </div>
+    <p class="q-prompt">Which of the following is the solution set for &minus;4<i>x</i> + 7 &le; 23?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> <i>x</i> &le; &minus;4</div>
+      <div class="choice"><strong>G.</strong> <i>x</i> &ge; &minus;4</div>
+      <div class="choice"><strong>H.</strong> <i>x</i> &le; 4</div>
+      <div class="choice"><strong>J.</strong> <i>x</i> &ge; 4</div>
+      <div class="choice"><strong>K.</strong> <i>x</i> &ge; &minus;7.5</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 3</span>
+      <span class="q-topic">Slope &amp; Parallel Lines</span>
+    </div>
+    <p class="q-prompt">What is the <i>y</i>-intercept of the line passing through (4, 5) that is parallel to the line 2<i>x</i> &minus; <i>y</i> = 7?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> &minus;7</div>
+      <div class="choice"><strong>B.</strong> &minus;3</div>
+      <div class="choice"><strong>C.</strong> 2</div>
+      <div class="choice"><strong>D.</strong> 3</div>
+      <div class="choice"><strong>E.</strong> 5</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 4</span>
+      <span class="q-topic">Systems of Equations</span>
+    </div>
+    <p class="q-prompt">In the system of equations 3<i>x</i> + 2<i>y</i> = 19 and 5<i>x</i> &minus; 2<i>y</i> = 5, what is the value of <i>x</i> + <i>y</i>?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 3</div>
+      <div class="choice"><strong>G.</strong> 5</div>
+      <div class="choice"><strong>H.</strong> 6</div>
+      <div class="choice"><strong>J.</strong> 8</div>
+      <div class="choice"><strong>K.</strong> 10</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 5</span>
+      <span class="q-topic">Absolute Value Equation</span>
+    </div>
+    <p class="q-prompt">What is the sum of all values of <i>x</i> that satisfy |2<i>x</i> &minus; 6| = 10?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> &minus;2</div>
+      <div class="choice"><strong>B.</strong> 3</div>
+      <div class="choice"><strong>C.</strong> 6</div>
+      <div class="choice"><strong>D.</strong> 8</div>
+      <div class="choice"><strong>E.</strong> 10</div>
+    </div>
+  </article>
+
+  <!-- PART B -->
+  <div class="section-header">
+    <h2>Part B: Quadratics, Polynomials, Rational &amp; Radical Expressions</h2>
+    <span class="section-tag">Day 3 &bull; Q6–Q9</span>
+  </div>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 6</span>
+      <span class="q-topic">Factoring Quadratics</span>
+    </div>
+    <p class="q-prompt">What are the solutions to <i>x</i><sup>2</sup> &minus; 7<i>x</i> &minus; 18 = 0?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> &minus;9 and 2</div>
+      <div class="choice"><strong>G.</strong> &minus;6 and 3</div>
+      <div class="choice"><strong>H.</strong> &minus;3 and 6</div>
+      <div class="choice"><strong>J.</strong> &minus;2 and 9</div>
+      <div class="choice"><strong>K.</strong> 2 and 9</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 7</span>
+      <span class="q-topic">Quadratic Formula</span>
+    </div>
+    <p class="q-prompt">Using the quadratic formula, what are the solutions to 2<i>x</i><sup>2</sup> + 4<i>x</i> &minus; 3 = 0?</p>
+    <div class="choices wide">
+      <div class="choice"><strong>A.</strong> <span class="frac"><span class="num">&minus;2 &plusmn; &radic;10</span><span class="den">2</span></span></div>
+      <div class="choice"><strong>B.</strong> <span class="frac"><span class="num">&minus;4 &plusmn; &radic;10</span><span class="den">2</span></span></div>
+      <div class="choice"><strong>C.</strong> <span class="frac"><span class="num">2 &plusmn; &radic;10</span><span class="den">2</span></span></div>
+      <div class="choice"><strong>D.</strong> &minus;2 &plusmn; &radic;10</div>
+      <div class="choice"><strong>E.</strong> <span class="frac"><span class="num">&minus;2 &plusmn; &radic;2</span><span class="den">2</span></span></div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 8</span>
+      <span class="q-topic">Rational Expressions</span>
+    </div>
+    <p class="q-prompt">For all <i>x</i> &ne; &plusmn;3, the expression <span class="frac"><span class="num"><i>x</i><sup>2</sup> &minus; 9</span><span class="den"><i>x</i><sup>2</sup> + 5<i>x</i> + 6</span></span> simplifies to which of the following?</p>
+    <div class="choices wide">
+      <div class="choice"><strong>F.</strong> <span class="frac"><span class="num"><i>x</i> &minus; 3</span><span class="den"><i>x</i> + 2</span></span></div>
+      <div class="choice"><strong>G.</strong> <span class="frac"><span class="num"><i>x</i> + 3</span><span class="den"><i>x</i> + 2</span></span></div>
+      <div class="choice"><strong>H.</strong> <span class="frac"><span class="num"><i>x</i> &minus; 3</span><span class="den"><i>x</i> &minus; 2</span></span></div>
+      <div class="choice"><strong>J.</strong> <span class="frac"><span class="num">&minus;9</span><span class="den">5<i>x</i> + 6</span></span></div>
+      <div class="choice"><strong>K.</strong> <span class="frac"><span class="num">1</span><span class="den">5<i>x</i> + 2</span></span></div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 9</span>
+      <span class="q-topic">Radical Equations</span>
+    </div>
+    <p class="q-prompt">If &radic;(3<i>x</i> + 1) = 7, what is the value of <i>x</i>?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 2</div>
+      <div class="choice"><strong>B.</strong> 14</div>
+      <div class="choice"><strong>C.</strong> 16</div>
+      <div class="choice"><strong>D.</strong> 24</div>
+      <div class="choice"><strong>E.</strong> 48</div>
+    </div>
+  </article>
+
+  <!-- PART C -->
+  <div class="section-header">
+    <h2>Part C: Probability, Counting Principle &amp; Data Interpretation</h2>
+    <span class="section-tag">Days 4–5 &bull; Q10–Q15</span>
+  </div>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 10</span>
+      <span class="q-topic">Simple Probability</span>
+    </div>
+    <p class="q-prompt">A bag contains 5 red tokens, 7 blue tokens, and 8 green tokens. If 1 token is drawn at random, what is the probability that it is NOT blue?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> <span class="frac"><span class="num">7</span><span class="den">20</span></span></div>
+      <div class="choice"><strong>G.</strong> <span class="frac"><span class="num">12</span><span class="den">20</span></span></div>
+      <div class="choice"><strong>H.</strong> <span class="frac"><span class="num">13</span><span class="den">20</span></span></div>
+      <div class="choice"><strong>J.</strong> <span class="frac"><span class="num">15</span><span class="den">20</span></span></div>
+      <div class="choice"><strong>K.</strong> <span class="frac"><span class="num">13</span><span class="den">7</span></span></div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 11</span>
+      <span class="q-topic">Compound Probability (AND)</span>
+    </div>
+    <p class="q-prompt">A fair 6-sided die is rolled twice. What is the probability of rolling an even number on the first roll AND a number greater than 4 on the second roll?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> <span class="frac"><span class="num">1</span><span class="den">12</span></span></div>
+      <div class="choice"><strong>B.</strong> <span class="frac"><span class="num">1</span><span class="den">6</span></span></div>
+      <div class="choice"><strong>C.</strong> <span class="frac"><span class="num">1</span><span class="den">3</span></span></div>
+      <div class="choice"><strong>D.</strong> <span class="frac"><span class="num">5</span><span class="den">6</span></span></div>
+      <div class="choice"><strong>E.</strong> <span class="frac"><span class="num">2</span><span class="den">3</span></span></div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 12</span>
+      <span class="q-topic">Counting Principle</span>
+    </div>
+    <p class="q-prompt">A cafe offers 4 types of sandwiches, 3 types of sides, and 5 drinks. How many distinct lunch combos consisting of 1 sandwich, 1 side, and 1 drink are possible?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 12</div>
+      <div class="choice"><strong>G.</strong> 20</div>
+      <div class="choice"><strong>H.</strong> 35</div>
+      <div class="choice"><strong>J.</strong> 60</div>
+      <div class="choice"><strong>K.</strong> 120</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 13</span>
+      <span class="q-topic">Combinations</span>
+    </div>
+    <p class="q-prompt">A teacher must choose 2 students from a group of 6 volunteers to help carry books. How many different pairs of 2 students can be chosen?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 12</div>
+      <div class="choice"><strong>B.</strong> 15</div>
+      <div class="choice"><strong>C.</strong> 20</div>
+      <div class="choice"><strong>D.</strong> 30</div>
+      <div class="choice"><strong>E.</strong> 36</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 14</span>
+      <span class="q-topic">Two-Way Table &amp; Conditional</span>
+    </div>
+    <p class="q-prompt">The table below shows the results of a survey of 100 students about their preferred study time. If a student who prefers <strong>Evening</strong> is chosen at random, what is the probability that the student is in <strong>Grade 12</strong>?</p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Grade</th>
+          <th>Morning</th>
+          <th>Evening</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Grade 11</strong></td>
+          <td>22</td>
+          <td>28</td>
+          <td>50</td>
+        </tr>
+        <tr>
+          <td><strong>Grade 12</strong></td>
+          <td>18</td>
+          <td>32</td>
+          <td>50</td>
+        </tr>
+        <tr>
+          <td><strong>Total</strong></td>
+          <td>40</td>
+          <td>60</td>
+          <td>100</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> <span class="frac"><span class="num">8</span><span class="den">25</span></span></div>
+      <div class="choice"><strong>G.</strong> <span class="frac"><span class="num">8</span><span class="den">15</span></span></div>
+      <div class="choice"><strong>H.</strong> <span class="frac"><span class="num">16</span><span class="den">25</span></span></div>
+      <div class="choice"><strong>J.</strong> <span class="frac"><span class="num">3</span><span class="den">5</span></span></div>
+      <div class="choice"><strong>K.</strong> <span class="frac"><span class="num">32</span><span class="den">50</span></span></div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top">
+      <span class="q-num">Question 15</span>
+      <span class="q-topic">Box-and-Whisker / IQR</span>
+    </div>
+    <p class="q-prompt">A data set of 11 test scores has a minimum of 58, first quartile (<i>Q</i><sub>1</sub>) of 72, median of 81, third quartile (<i>Q</i><sub>3</sub>) of 89, and maximum of 97. What is the interquartile range (IQR) of the test scores?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 8</div>
+      <div class="choice"><strong>B.</strong> 14</div>
+      <div class="choice"><strong>C.</strong> 17</div>
+      <div class="choice"><strong>D.</strong> 25</div>
+      <div class="choice"><strong>E.</strong> 39</div>
+    </div>
+  </article>
+
+  <footer class="doc-footer">
+    <span>Week 2 Practice Packet &bull; Algebra &amp; Statistics/Probability</span>
+    <span>Check your answers in <strong>week-2-answer-key.pdf</strong></span>
+  </footer>
+</body>
+</html>
