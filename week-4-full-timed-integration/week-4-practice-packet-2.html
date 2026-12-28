@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 4 Practice Packet 2 — Full Timed Integration #2</title>
+  <style>
+    :root { --color-primary: #273c2c; --color-secondary: #626868; --color-muted: #939196; --color-accent: #d3c1d2; --color-canvas: #ffe2fe; --color-surface: #ffffff; }
+    @page { size: letter; margin: 0.55in 0.6in 0.6in; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9.8pt; line-height: 1.46; color: var(--color-primary); background-color: var(--color-surface); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .hero { background-color: var(--color-primary); color: var(--color-surface); padding: 16px 20px; border-radius: 10px; border-bottom: 4px solid var(--color-accent); margin-bottom: 14px; }
+    .hero-kicker { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent); font-weight: 700; margin-bottom: 4px; }
+    .hero h1 { margin: 0 0 6px; font-size: 16pt; line-height: 1.2; color: var(--color-canvas); }
+    .hero p { margin: 0; font-size: 9.2pt; color: var(--color-surface); }
+    .meta-bar { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .meta-pill { background-color: rgba(255, 226, 254, 0.14); border: 1px solid var(--color-accent); border-radius: 6px; padding: 4px 10px; font-size: 8.4pt; color: var(--color-canvas); }
+    .meta-pill strong { color: var(--color-surface); }
+    .section-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--color-accent); padding-bottom: 4px; margin: 14px 0 10px; break-after: avoid; }
+    .section-header h2 { margin: 0; font-size: 12pt; color: var(--color-primary); }
+    .section-tag { background-color: var(--color-accent); color: var(--color-primary); font-size: 7.8pt; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .question-card { border: 1px solid var(--color-muted); border-radius: 8px; padding: 9px 13px; margin-bottom: 9px; background-color: var(--color-surface); break-inside: avoid; }
+    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .q-num { font-weight: 700; font-size: 9.5pt; color: var(--color-primary); }
+    .q-topic { font-size: 7.5pt; font-weight: 600; background-color: var(--color-canvas); color: var(--color-primary); border: 1px solid var(--color-accent); padding: 1px 7px; border-radius: 999px; }
+    .q-prompt { margin: 0 0 6px; color: var(--color-primary); }
+    .choices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; font-size: 8.9pt; color: var(--color-secondary); }
+    .choices.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice { padding: 3px 6px; border: 1px solid var(--color-accent); border-radius: 5px; background-color: rgba(255, 226, 254, 0.25); }
+    .choice strong { color: var(--color-primary); }
+    table.log-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 8.6pt; break-inside: avoid; }
+    table.log-table th { background-color: var(--color-primary); color: var(--color-surface); padding: 6px 8px; text-align: left; }
+    table.log-table td { border: 1px solid var(--color-muted); padding: 11px 8px; color: var(--color-secondary); }
+    table.log-table tr:nth-child(even) td { background-color: rgba(255, 226, 254, 0.28); }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 0.85em; line-height: 1.05; margin: 0 2px; }
+    .frac .num { border-bottom: 1px solid var(--color-primary); padding: 0 3px 1px; }
+    .frac .den { padding: 1px 3px 0; }
+    .doc-footer { margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--color-muted); display: flex; justify-content: space-between; font-size: 8pt; color: var(--color-secondary); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-kicker">ACT Math 4-Week Study Plan &bull; Week 4 &bull; Packet 2</div>
+    <h1>Full Timed Integration #2 &amp; Error Log</h1>
+    <p>20-question mixed ACT Math sprint (<strong>20-minute timer</strong>) simulating test-day pacing across all 7 categories.</p>
+    <div class="meta-bar">
+      <div class="meta-pill"><strong>Target Pace:</strong> 20 Minutes</div>
+      <div class="meta-pill"><strong>Goal Score:</strong> 15+ / 20 (75%+ &rarr; 27–30 Scale)</div>
+    </div>
+  </header>
+
+  <div class="section-header"><h2>Timed Mixed Sprint #2 (Questions 1–20)</h2><span class="section-tag">20 Minutes &bull; All 7 Categories</span></div>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 1</span><span class="q-topic">Essential Skills &bull; Ratios</span></div><p class="q-prompt">A car uses 3 gallons of gas to travel 84 miles. How many gallons are needed to travel 210 miles at the same rate?</p><div class="choices"><div class="choice"><strong>A.</strong> 6.5</div><div class="choice"><strong>B.</strong> 7.0</div><div class="choice"><strong>C.</strong> 7.5</div><div class="choice"><strong>D.</strong> 8.0</div><div class="choice"><strong>E.</strong> 9.0</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 2</span><span class="q-topic">Algebra &bull; Systems</span></div><p class="q-prompt">If <i>x</i> &minus; <i>y</i> = 6 and 2<i>x</i> + <i>y</i> = 15, what is the value of <i>x</i>?</p><div class="choices"><div class="choice"><strong>F.</strong> 3</div><div class="choice"><strong>G.</strong> 5</div><div class="choice"><strong>H.</strong> 7</div><div class="choice"><strong>J.</strong> 9</div><div class="choice"><strong>K.</strong> 11</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 3</span><span class="q-topic">Modeling &bull; Backsolve</span></div><p class="q-prompt">A movie theater sells adult tickets for $12 and child tickets for $8. If 50 tickets are sold for $500, how many adult tickets were sold?</p><div class="choices"><div class="choice"><strong>A.</strong> 20</div><div class="choice"><strong>B.</strong> 25</div><div class="choice"><strong>C.</strong> 30</div><div class="choice"><strong>D.</strong> 35</div><div class="choice"><strong>E.</strong> 40</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 4</span><span class="q-topic">Geometry &bull; Right Triangles</span></div><p class="q-prompt">A 15-foot ladder leans against a vertical wall with its base 9 feet from the wall. How many feet up the wall does the ladder reach?</p><div class="choices"><div class="choice"><strong>F.</strong> 6</div><div class="choice"><strong>G.</strong> 10</div><div class="choice"><strong>H.</strong> 12</div><div class="choice"><strong>J.</strong> 13</div><div class="choice"><strong>K.</strong> 14</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 5</span><span class="q-topic">Statistics &bull; Probability</span></div><p class="q-prompt">A jar contains 6 red, 4 white, and 10 blue marbles. If one marble is drawn at random, what is the probability it is red or white?</p><div class="choices"><div class="choice"><strong>A.</strong> <span class="frac"><span class="num">1</span><span class="den">5</span></span></div><div class="choice"><strong>B.</strong> <span class="frac"><span class="num">3</span><span class="den">10</span></span></div><div class="choice"><strong>C.</strong> <span class="frac"><span class="num">2</span><span class="den">5</span></span></div><div class="choice"><strong>D.</strong> <span class="frac"><span class="num">1</span><span class="den">2</span></span></div><div class="choice"><strong>E.</strong> <span class="frac"><span class="num">3</span><span class="den">5</span></span></div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 6</span><span class="q-topic">Functions &bull; Evaluation</span></div><p class="q-prompt">If <i>f</i>(<i>x</i>) = 3<i>x</i><sup>2</sup> &minus; 4<i>x</i> + 1, what is <i>f</i>(3) &minus; <i>f</i>(1)?</p><div class="choices"><div class="choice"><strong>F.</strong> 12</div><div class="choice"><strong>G.</strong> 14</div><div class="choice"><strong>H.</strong> 16</div><div class="choice"><strong>J.</strong> 18</div><div class="choice"><strong>K.</strong> 20</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 7</span><span class="q-topic">Number &amp; Quantity &bull; Complex</span></div><p class="q-prompt">What is the value of (2 + 3<i>i</i>)<sup>2</sup>, given <i>i</i><sup>2</sup> = &minus;1?</p><div class="choices"><div class="choice"><strong>A.</strong> &minus;5 + 12<i>i</i></div><div class="choice"><strong>B.</strong> &minus;5 + 6<i>i</i></div><div class="choice"><strong>C.</strong> 4 + 9<i>i</i></div><div class="choice"><strong>D.</strong> 13 + 12<i>i</i></div><div class="choice"><strong>E.</strong> 4 &minus; 9<i>i</i></div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 8</span><span class="q-topic">Essential Skills &bull; Percents</span></div><p class="q-prompt">A jacket's price is reduced from $160 to $120. What is the percent decrease in price?</p><div class="choices"><div class="choice"><strong>F.</strong> 20%</div><div class="choice"><strong>G.</strong> 25%</div><div class="choice"><strong>H.</strong> 30%</div><div class="choice"><strong>J.</strong> 33.3%</div><div class="choice"><strong>K.</strong> 40%</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 9</span><span class="q-topic">Algebra &bull; Factoring</span></div><p class="q-prompt">Which of the following is a factor of 3<i>x</i><sup>2</sup> + 10<i>x</i> &minus; 8?</p><div class="choices"><div class="choice"><strong>A.</strong> 3<i>x</i> + 2</div><div class="choice"><strong>B.</strong> 3<i>x</i> &minus; 2</div><div class="choice"><strong>C.</strong> <i>x</i> &minus; 4</div><div class="choice"><strong>D.</strong> <i>x</i> + 2</div><div class="choice"><strong>E.</strong> 3<i>x</i> + 4</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 10</span><span class="q-topic">Modeling &bull; PIN</span></div><p class="q-prompt">If <i>n</i> is an odd integer, which of the following must be an <strong>even</strong> integer?</p><div class="choices"><div class="choice"><strong>F.</strong> 3<i>n</i></div><div class="choice"><strong>G.</strong> <i>n</i><sup>2</sup> + 2</div><div class="choice"><strong>H.</strong> 2<i>n</i> + 1</div><div class="choice"><strong>J.</strong> <i>n</i><sup>2</sup> &minus; <i>n</i></div><div class="choice"><strong>K.</strong> <i>n</i> + 2</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 11</span><span class="q-topic">Geometry &bull; Volume</span></div><p class="q-prompt">A cube has a total surface area of 150 square inches. What is its volume, in cubic inches?</p><div class="choices"><div class="choice"><strong>A.</strong> 25</div><div class="choice"><strong>B.</strong> 75</div><div class="choice"><strong>C.</strong> 100</div><div class="choice"><strong>D.</strong> 125</div><div class="choice"><strong>E.</strong> 216</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 12</span><span class="q-topic">Statistics &bull; Range/Median</span></div><p class="q-prompt">In the ordered list {3, 5, <i>k</i>, 11, 17}, the mean equals the median. What is the value of <i>k</i>?</p><div class="choices"><div class="choice"><strong>F.</strong> 7</div><div class="choice"><strong>G.</strong> 8</div><div class="choice"><strong>H.</strong> 9</div><div class="choice"><strong>J.</strong> 10</div><div class="choice"><strong>K.</strong> 11</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 13</span><span class="q-topic">Functions &bull; Logarithms</span></div><p class="q-prompt">If log<sub>2</sub>(<i>x</i> &minus; 3) = 4, what is the value of <i>x</i>?</p><div class="choices"><div class="choice"><strong>A.</strong> 11</div><div class="choice"><strong>B.</strong> 13</div><div class="choice"><strong>C.</strong> 16</div><div class="choice"><strong>D.</strong> 19</div><div class="choice"><strong>E.</strong> 21</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 14</span><span class="q-topic">Algebra &bull; Slope</span></div><p class="q-prompt">What is the slope of the line passing through (&minus;3, 4) and (5, &minus;2)?</p><div class="choices"><div class="choice"><strong>F.</strong> &minus;<span class="frac"><span class="num">4</span><span class="den">3</span></span></div><div class="choice"><strong>G.</strong> &minus;<span class="frac"><span class="num">3</span><span class="den">4</span></span></div><div class="choice"><strong>H.</strong> <span class="frac"><span class="num">1</span><span class="den">4</span></span></div><div class="choice"><strong>J.</strong> <span class="frac"><span class="num">3</span><span class="den">4</span></span></div><div class="choice"><strong>K.</strong> <span class="frac"><span class="num">4</span><span class="den">3</span></span></div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 15</span><span class="q-topic">Number &amp; Quantity &bull; Exponents</span></div><p class="q-prompt">What is the value of (8<sup>2/3</sup>) &times; (4<sup>&minus;1/2</sup>)?</p><div class="choices"><div class="choice"><strong>A.</strong> 1</div><div class="choice"><strong>B.</strong> 2</div><div class="choice"><strong>C.</strong> 4</div><div class="choice"><strong>D.</strong> 8</div><div class="choice"><strong>E.</strong> 16</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 16</span><span class="q-topic">Essential Skills &bull; Conversions</span></div><p class="q-prompt">A runner completes a 5-kilometer race in 25 minutes. What is the runner's average pace in meters per second? (1 km = 1,000 m)</p><div class="choices"><div class="choice"><strong>F.</strong> 2.5</div><div class="choice"><strong>G.</strong> 3.0</div><div class="choice"><strong>H.</strong> 3.<span style="text-decoration: overline;">3</span></div><div class="choice"><strong>J.</strong> 4.0</div><div class="choice"><strong>K.</strong> 5.0</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 17</span><span class="q-topic">Geometry &bull; Trigonometry</span></div><p class="q-prompt">In right triangle <i>ABC</i> (&ang;<i>C</i> = 90&deg;), <i>AC</i> = 8 and <i>BC</i> = 15. What is cos <i>A</i>?</p><div class="choices"><div class="choice"><strong>A.</strong> <span class="frac"><span class="num">8</span><span class="den">17</span></span></div><div class="choice"><strong>B.</strong> <span class="frac"><span class="num">15</span><span class="den">17</span></span></div><div class="choice"><strong>C.</strong> <span class="frac"><span class="num">8</span><span class="den">15</span></span></div><div class="choice"><strong>D.</strong> <span class="frac"><span class="num">15</span><span class="den">8</span></span></div><div class="choice"><strong>E.</strong> <span class="frac"><span class="num">17</span><span class="den">8</span></span></div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 18</span><span class="q-topic">Statistics &bull; Combinations</span></div><p class="q-prompt">A committee of 3 people is chosen from 8 candidates. How many different committees can be formed?</p><div class="choices"><div class="choice"><strong>F.</strong> 24</div><div class="choice"><strong>G.</strong> 56</div><div class="choice"><strong>H.</strong> 112</div><div class="choice"><strong>J.</strong> 336</div><div class="choice"><strong>K.</strong> 512</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 19</span><span class="q-topic">Modeling &bull; Word Problem</span></div><p class="q-prompt">Three times a number decreased by 4 is equal to twice the number increased by 9. What is the number?</p><div class="choices"><div class="choice"><strong>A.</strong> 5</div><div class="choice"><strong>B.</strong> 9</div><div class="choice"><strong>C.</strong> 11</div><div class="choice"><strong>D.</strong> 13</div><div class="choice"><strong>E.</strong> 17</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 20</span><span class="q-topic">Functions &bull; Asymptotes</span></div><p class="q-prompt">What is the horizontal asymptote of <i>y</i> = <span class="frac"><span class="num">6<i>x</i> &minus; 1</span><span class="den">2<i>x</i> + 5</span></span>?</p><div class="choices"><div class="choice"><strong>F.</strong> <i>y</i> = &minus;<span class="frac"><span class="num">5</span><span class="den">2</span></span></div><div class="choice"><strong>G.</strong> <i>y</i> = <span class="frac"><span class="num">1</span><span class="den">3</span></span></div><div class="choice"><strong>H.</strong> <i>y</i> = 2</div><div class="choice"><strong>J.</strong> <i>y</i> = 3</div><div class="choice"><strong>K.</strong> <i>y</i> = 6</div></div></article>
+
+  <div class="section-header"><h2>ACT Math Error Log (Sprint #2)</h2><span class="section-tag">Categorize Every Miss</span></div>
+  <table class="log-table">
+    <thead><tr><th style="width: 10%;">Q#</th><th style="width: 22%;">ACT Category</th><th style="width: 24%;">Error Type (Circle One)</th><th style="width: 44%;">Root Cause &amp; Rule to Remember</th></tr></thead>
+    <tbody>
+      <tr><td></td><td></td><td>Content &bull; Modeling &bull; Silly</td><td></td></tr>
+      <tr><td></td><td></td><td>Content &bull; Modeling &bull; Silly</td><td></td></tr>
+      <tr><td></td><td></td><td>Content &bull; Modeling &bull; Silly</td><td></td></tr>
+      <tr><td></td><td></td><td>Content &bull; Modeling &bull; Silly</td><td></td></tr>
+      <tr><td></td><td></td><td>Content &bull; Modeling &bull; Silly</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <footer class="doc-footer">
+    <span>Week 4 &bull; Practice Packet 2 &bull; Full Timed Integration</span>
+    <span>Check your answers in <strong>week-4-answer-key-2.pdf</strong></span>
+  </footer>
+</body>
+</html>

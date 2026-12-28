@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 1 Practice Packet 2 — Essential Skills &amp; Modeling</title>
+  <style>
+    :root {
+      --color-primary: #273c2c;
+      --color-secondary: #626868;
+      --color-muted: #939196;
+      --color-accent: #d3c1d2;
+      --color-canvas: #ffe2fe;
+      --color-surface: #ffffff;
+    }
+    @page { size: letter; margin: 0.55in 0.6in 0.6in; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.48;
+      color: var(--color-primary);
+      background-color: var(--color-surface);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .hero {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      padding: 16px 20px;
+      border-radius: 10px;
+      border-bottom: 4px solid var(--color-accent);
+      margin-bottom: 14px;
+    }
+    .hero-kicker { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent); font-weight: 700; margin-bottom: 4px; }
+    .hero h1 { margin: 0 0 6px; font-size: 16pt; line-height: 1.2; color: var(--color-canvas); }
+    .hero p { margin: 0; font-size: 9.2pt; color: var(--color-surface); }
+    .meta-bar { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .meta-pill { background-color: rgba(255, 226, 254, 0.14); border: 1px solid var(--color-accent); border-radius: 6px; padding: 4px 10px; font-size: 8.4pt; color: var(--color-canvas); }
+    .meta-pill strong { color: var(--color-surface); }
+    .section-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--color-accent); padding-bottom: 4px; margin: 14px 0 10px; break-after: avoid; }
+    .section-header h2 { margin: 0; font-size: 12pt; color: var(--color-primary); }
+    .section-tag { background-color: var(--color-accent); color: var(--color-primary); font-size: 7.8pt; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .question-card { border: 1px solid var(--color-muted); border-radius: 8px; padding: 10px 13px; margin-bottom: 10px; background-color: var(--color-surface); break-inside: avoid; }
+    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .q-num { font-weight: 700; font-size: 9.5pt; color: var(--color-primary); }
+    .q-topic { font-size: 7.6pt; font-weight: 600; background-color: var(--color-canvas); color: var(--color-primary); border: 1px solid var(--color-accent); padding: 1px 7px; border-radius: 999px; }
+    .q-prompt { margin: 0 0 7px; color: var(--color-primary); }
+    .choices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; font-size: 9pt; color: var(--color-secondary); }
+    .choices.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice { padding: 3px 6px; border: 1px solid var(--color-accent); border-radius: 5px; background-color: rgba(255, 226, 254, 0.25); }
+    .choice strong { color: var(--color-primary); }
+    table.data-table { width: 100%; border-collapse: collapse; margin: 6px 0 8px; font-size: 8.8pt; }
+    table.data-table th { background-color: var(--color-primary); color: var(--color-surface); padding: 4px 8px; text-align: left; }
+    table.data-table td { padding: 4px 8px; border-bottom: 1px solid var(--color-accent); color: var(--color-primary); }
+    table.data-table tr:nth-child(even) td { background-color: rgba(255, 226, 254, 0.35); }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 0.85em; line-height: 1.05; margin: 0 2px; }
+    .frac .num { border-bottom: 1px solid var(--color-primary); padding: 0 3px 1px; }
+    .frac .den { padding: 1px 3px 0; }
+    .doc-footer { margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--color-muted); display: flex; justify-content: space-between; font-size: 8pt; color: var(--color-secondary); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-kicker">ACT Math 4-Week Study Plan &bull; Week 1 &bull; Packet 2</div>
+    <h1>Essential Skills &amp; Modeling: Speed &amp; Accuracy Drill</h1>
+    <p>15 fresh ACT-style questions targeting unit pricing, tax/tip percents, weighted averages, surface area, and Modeling translation.</p>
+    <div class="meta-bar">
+      <div class="meta-pill"><strong>Part A:</strong> Rates, Tax/Tip &amp; Conversions (Q1–Q6)</div>
+      <div class="meta-pill"><strong>Part B:</strong> Weighted Mean &amp; Surface Area (Q7–Q10)</div>
+      <div class="meta-pill"><strong>Part C:</strong> Modeling &amp; Backsolving (Q11–Q15)</div>
+    </div>
+  </header>
+
+  <div class="section-header">
+    <h2>Part A: Rates, Tax/Tip, Discounts &amp; Unit Conversions</h2>
+    <span class="section-tag">Q1–Q6</span>
+  </div>
+
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 1</span><span class="q-topic">Unit Rate</span></div>
+    <p class="q-prompt">A 12-pack of sparkling water costs $5.40. At this same price per can, how much would 20 cans cost?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> $7.20</div>
+      <div class="choice"><strong>B.</strong> $8.40</div>
+      <div class="choice"><strong>C.</strong> $9.00</div>
+      <div class="choice"><strong>D.</strong> $9.60</div>
+      <div class="choice"><strong>E.</strong> $10.80</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 2</span><span class="q-topic">Tax &amp; Tip</span></div>
+    <p class="q-prompt">A restaurant bill before tax and tip is $40.00. Sales tax is 8% of the bill, and a customer leaves a 20% tip on the pre-tax amount. What is the total amount paid?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> $48.00</div>
+      <div class="choice"><strong>G.</strong> $50.40</div>
+      <div class="choice"><strong>H.</strong> $51.20</div>
+      <div class="choice"><strong>J.</strong> $51.84</div>
+      <div class="choice"><strong>K.</strong> $52.80</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 3</span><span class="q-topic">Percent Decrease</span></div>
+    <p class="q-prompt">The enrollment at a community college dropped from 2,500 students to 2,150 students. By what percent did the enrollment decrease?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 12%</div>
+      <div class="choice"><strong>B.</strong> 14%</div>
+      <div class="choice"><strong>C.</strong> 15%</div>
+      <div class="choice"><strong>D.</strong> 16%</div>
+      <div class="choice"><strong>E.</strong> 35%</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 4</span><span class="q-topic">Unit Conversion</span></div>
+    <p class="q-prompt">A garden hose fills a tank at a rate of 4 gallons per minute. How many minutes will it take to fill a 150-quart tank? (1 gallon = 4 quarts)</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 8.5</div>
+      <div class="choice"><strong>G.</strong> 9.375</div>
+      <div class="choice"><strong>H.</strong> 12.5</div>
+      <div class="choice"><strong>J.</strong> 18.75</div>
+      <div class="choice"><strong>K.</strong> 37.5</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 5</span><span class="q-topic">Reverse Percent</span></div>
+    <p class="q-prompt">After a 20% discount, a pair of headphones sells for $72. What was the original price of the headphones?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> $86.40</div>
+      <div class="choice"><strong>B.</strong> $90.00</div>
+      <div class="choice"><strong>C.</strong> $92.00</div>
+      <div class="choice"><strong>D.</strong> $96.00</div>
+      <div class="choice"><strong>E.</strong> $108.00</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 6</span><span class="q-topic">Proportions &amp; Ratios</span></div>
+    <p class="q-prompt">The ratio of juniors to seniors in a robotics club is 5 : 3. If there are 40 juniors in the club, how many total students are in the club?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 24</div>
+      <div class="choice"><strong>G.</strong> 48</div>
+      <div class="choice"><strong>H.</strong> 56</div>
+      <div class="choice"><strong>J.</strong> 64</div>
+      <div class="choice"><strong>K.</strong> 72</div>
+    </div>
+  </article>
+
+  <div class="section-header">
+    <h2>Part B: Weighted Averages, Mode &amp; Multi-Step Geometry</h2>
+    <span class="section-tag">Q7–Q10</span>
+  </div>
+
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 7</span><span class="q-topic">Weighted Average</span></div>
+    <p class="q-prompt">In a chemistry class, 20 students averaged 75 on the midterm and 30 students averaged 85 on the midterm. What was the overall average score for all 50 students?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 79</div>
+      <div class="choice"><strong>B.</strong> 80</div>
+      <div class="choice"><strong>C.</strong> 81</div>
+      <div class="choice"><strong>D.</strong> 82</div>
+      <div class="choice"><strong>E.</strong> 83</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 8</span><span class="q-topic">Mean, Median &amp; Mode</span></div>
+    <p class="q-prompt">For the data set {6, 8, 8, 12, 16}, which statement is true?</p>
+    <div class="choices wide">
+      <div class="choice"><strong>F.</strong> Mean = Median = Mode</div>
+      <div class="choice"><strong>G.</strong> Mean &gt; Median &gt; Mode</div>
+      <div class="choice"><strong>H.</strong> Mean &gt; Median = Mode</div>
+      <div class="choice"><strong>J.</strong> Median &gt; Mean &gt; Mode</div>
+      <div class="choice"><strong>K.</strong> Mode &gt; Median &gt; Mean</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 9</span><span class="q-topic">Surface Area</span></div>
+    <p class="q-prompt">A closed rectangular shipping box is 10 inches long, 6 inches wide, and 4 inches high. What is the total surface area of the box, in square inches?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 124</div>
+      <div class="choice"><strong>B.</strong> 200</div>
+      <div class="choice"><strong>C.</strong> 240</div>
+      <div class="choice"><strong>D.</strong> 248</div>
+      <div class="choice"><strong>E.</strong> 288</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 10</span><span class="q-topic">Perimeter &amp; Fencing</span></div>
+    <p class="q-prompt">A rectangular dog park has an area of 432 square yards and a width of 18 yards. Fencing costs $12 per yard. How much will it cost to fence the entire perimeter of the park?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> $504</div>
+      <div class="choice"><strong>G.</strong> $864</div>
+      <div class="choice"><strong>H.</strong> $1,008</div>
+      <div class="choice"><strong>J.</strong> $1,200</div>
+      <div class="choice"><strong>K.</strong> $5,184</div>
+    </div>
+  </article>
+
+  <div class="section-header">
+    <h2>Part C: Modeling, PIN &amp; Data Table Translation</h2>
+    <span class="section-tag">Q11–Q15</span>
+  </div>
+
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 11</span><span class="q-topic">Translate Before Calculating</span></div>
+    <p class="q-prompt">Five more than half of a number <i>x</i> is 19. What is the value of 3<i>x</i> &minus; 4?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 28</div>
+      <div class="choice"><strong>B.</strong> 44</div>
+      <div class="choice"><strong>C.</strong> 68</div>
+      <div class="choice"><strong>D.</strong> 80</div>
+      <div class="choice"><strong>E.</strong> 84</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 12</span><span class="q-topic">Plug in Numbers (PIN)</span></div>
+    <p class="q-prompt">Elena earns <i>d</i> dollars per hour for the first 40 hours she works in a week and 1.5<i>d</i> dollars per hour for every hour over 40. Which expression gives her total pay for working 46 hours?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 46<i>d</i></div>
+      <div class="choice"><strong>G.</strong> 47.5<i>d</i></div>
+      <div class="choice"><strong>H.</strong> 49<i>d</i></div>
+      <div class="choice"><strong>J.</strong> 55<i>d</i></div>
+      <div class="choice"><strong>K.</strong> 69<i>d</i></div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 13</span><span class="q-topic">Backsolve</span></div>
+    <p class="q-prompt">A bookstore sells hardcover books for $18 and paperbacks for $11. A customer buys 9 books for a total of $134. How many hardcover books did the customer buy?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 3</div>
+      <div class="choice"><strong>B.</strong> 4</div>
+      <div class="choice"><strong>C.</strong> 5</div>
+      <div class="choice"><strong>D.</strong> 6</div>
+      <div class="choice"><strong>E.</strong> 7</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 14</span><span class="q-topic">Commission Modeling</span></div>
+    <p class="q-prompt">A salesperson earns a base salary of $550 per week plus a 6% commission on all sales. If the salesperson's total earnings for one week were $820, what were their total sales for that week?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> $2,700</div>
+      <div class="choice"><strong>G.</strong> $4,050</div>
+      <div class="choice"><strong>H.</strong> $4,500</div>
+      <div class="choice"><strong>J.</strong> $5,200</div>
+      <div class="choice"><strong>K.</strong> $13,667</div>
+    </div>
+  </article>
+
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 15</span><span class="q-topic">Read Tables First</span></div>
+    <p class="q-prompt">The table below shows the cost of printing custom T-shirts. Which equation models the total cost <i>C</i>, in dollars, for ordering <i>n</i> shirts?</p>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Number of Shirts (<i>n</i>)</th>
+          <th>10</th>
+          <th>20</th>
+          <th>30</th>
+          <th>40</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Total Cost (<i>C</i>)</strong></td>
+          <td>$105</td>
+          <td>$185</td>
+          <td>$265</td>
+          <td>$345</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="choices wide">
+      <div class="choice"><strong>A.</strong> <i>C</i> = 8<i>n</i> + 25</div>
+      <div class="choice"><strong>B.</strong> <i>C</i> = 8.5<i>n</i> + 20</div>
+      <div class="choice"><strong>C.</strong> <i>C</i> = 10.5<i>n</i></div>
+      <div class="choice"><strong>D.</strong> <i>C</i> = 80<i>n</i> + 25</div>
+      <div class="choice"><strong>E.</strong> <i>C</i> = 10<i>n</i> + 5</div>
+    </div>
+  </article>
+
+  <footer class="doc-footer">
+    <span>Week 1 &bull; Practice Packet 2 &bull; Essential Skills &amp; Modeling</span>
+    <span>Check your answers in <strong>week-1-answer-key-2.pdf</strong></span>
+  </footer>
+</body>
+</html>

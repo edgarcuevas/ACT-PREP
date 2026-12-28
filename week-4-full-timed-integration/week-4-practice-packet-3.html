@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 4 Practice Packet 3 — Full Timed Integration #3</title>
+  <style>
+    :root { --color-primary: #273c2c; --color-secondary: #626868; --color-muted: #939196; --color-accent: #d3c1d2; --color-canvas: #ffe2fe; --color-surface: #ffffff; }
+    @page { size: letter; margin: 0.55in 0.6in 0.6in; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9.8pt; line-height: 1.46; color: var(--color-primary); background-color: var(--color-surface); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .hero { background-color: var(--color-primary); color: var(--color-surface); padding: 16px 20px; border-radius: 10px; border-bottom: 4px solid var(--color-accent); margin-bottom: 14px; }
+    .hero-kicker { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent); font-weight: 700; margin-bottom: 4px; }
+    .hero h1 { margin: 0 0 6px; font-size: 16pt; line-height: 1.2; color: var(--color-canvas); }
+    .hero p { margin: 0; font-size: 9.2pt; color: var(--color-surface); }
+    .meta-bar { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .meta-pill { background-color: rgba(255, 226, 254, 0.14); border: 1px solid var(--color-accent); border-radius: 6px; padding: 4px 10px; font-size: 8.4pt; color: var(--color-canvas); }
+    .meta-pill strong { color: var(--color-surface); }
+    .section-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--color-accent); padding-bottom: 4px; margin: 14px 0 10px; break-after: avoid; }
+    .section-header h2 { margin: 0; font-size: 12pt; color: var(--color-primary); }
+    .section-tag { background-color: var(--color-accent); color: var(--color-primary); font-size: 7.8pt; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .question-card { border: 1px solid var(--color-muted); border-radius: 8px; padding: 9px 13px; margin-bottom: 9px; background-color: var(--color-surface); break-inside: avoid; }
+    .q-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .q-num { font-weight: 700; font-size: 9.5pt; color: var(--color-primary); }
+    .q-topic { font-size: 7.5pt; font-weight: 600; background-color: var(--color-canvas); color: var(--color-primary); border: 1px solid var(--color-accent); padding: 1px 7px; border-radius: 999px; }
+    .q-prompt { margin: 0 0 6px; color: var(--color-primary); }
+    .choices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; font-size: 8.9pt; color: var(--color-secondary); }
+    .choices.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice { padding: 3px 6px; border: 1px solid var(--color-accent); border-radius: 5px; background-color: rgba(255, 226, 254, 0.25); }
+    .choice strong { color: var(--color-primary); }
+    table.log-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 8.6pt; break-inside: avoid; }
+    table.log-table th { background-color: var(--color-primary); color: var(--color-surface); padding: 6px 8px; text-align: left; }
+    table.log-table td { border: 1px solid var(--color-muted); padding: 11px 8px; color: var(--color-secondary); }
+    table.log-table tr:nth-child(even) td { background-color: rgba(255, 226, 254, 0.28); }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 0.85em; line-height: 1.05; margin: 0 2px; }
+    .frac .num { border-bottom: 1px solid var(--color-primary); padding: 0 3px 1px; }
+    .frac .den { padding: 1px 3px 0; }
+    .doc-footer { margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--color-muted); display: flex; justify-content: space-between; font-size: 8pt; color: var(--color-secondary); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-kicker">ACT Math 4-Week Study Plan &bull; Week 4 &bull; Packet 3</div>
+    <h1>Full Timed Integration #3: Target 28–30 Challenge</h1>
+    <p>20-question final timed sprint (<strong>20-minute timer</strong>) with upper-medium ACT difficulty across all 7 categories.</p>
+    <div class="meta-bar">
+      <div class="meta-pill"><strong>Target Pace:</strong> 20 Minutes</div>
+      <div class="meta-pill"><strong>Goal Score:</strong> 16+ / 20 (80%+ &rarr; 28–30 Scale)</div>
+    </div>
+  </header>
+
+  <div class="section-header"><h2>Timed Mixed Sprint #3 (Questions 1–20)</h2><span class="section-tag">20 Minutes &bull; Final Capstone</span></div>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 1</span><span class="q-topic">Essential Skills &bull; Weighted Mean</span></div><p class="q-prompt">A student's final grade is 30% homework and 70% exams. If the student has a 90 in homework and an 80 in exams, what is the final grade?</p><div class="choices"><div class="choice"><strong>A.</strong> 82</div><div class="choice"><strong>B.</strong> 83</div><div class="choice"><strong>C.</strong> 84</div><div class="choice"><strong>D.</strong> 85</div><div class="choice"><strong>E.</strong> 87</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 2</span><span class="q-topic">Algebra &bull; Quadratics</span></div><p class="q-prompt">What is the product of the two solutions to <i>x</i><sup>2</sup> &minus; 9<i>x</i> + 14 = 0?</p><div class="choices"><div class="choice"><strong>F.</strong> &minus;14</div><div class="choice"><strong>G.</strong> &minus;9</div><div class="choice"><strong>H.</strong> 5</div><div class="choice"><strong>J.</strong> 9</div><div class="choice"><strong>K.</strong> 14</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 3</span><span class="q-topic">Modeling &bull; Percent</span></div><p class="q-prompt">A bookstore marks down all novels by 25% for a weekend sale. On Sunday, loyalty members get an extra 10% off the sale price. What is the total percent discount off the original price for a loyalty member?</p><div class="choices"><div class="choice"><strong>A.</strong> 32.5%</div><div class="choice"><strong>B.</strong> 33.5%</div><div class="choice"><strong>C.</strong> 35.0%</div><div class="choice"><strong>D.</strong> 37.5%</div><div class="choice"><strong>E.</strong> 40.0%</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 4</span><span class="q-topic">Geometry &bull; Circles</span></div><p class="q-prompt">What is the radius of the circle with equation (<i>x</i> &minus; 4)<sup>2</sup> + (<i>y</i> + 1)<sup>2</sup> = 64?</p><div class="choices"><div class="choice"><strong>F.</strong> 4</div><div class="choice"><strong>G.</strong> 8</div><div class="choice"><strong>H.</strong> 16</div><div class="choice"><strong>J.</strong> 32</div><div class="choice"><strong>K.</strong> 64</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 5</span><span class="q-topic">Functions &bull; Inverse</span></div><p class="q-prompt">If <i>f</i>(<i>x</i>) = 5<i>x</i> &minus; 12, what is <i>f</i><sup>&minus;1</sup>(18)?</p><div class="choices"><div class="choice"><strong>A.</strong> 4</div><div class="choice"><strong>B.</strong> 6</div><div class="choice"><strong>C.</strong> 12</div><div class="choice"><strong>D.</strong> 30</div><div class="choice"><strong>E.</strong> 78</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 6</span><span class="q-topic">Statistics &bull; Probability</span></div><p class="q-prompt">Two fair 6-sided dice are rolled. What is the probability that the sum of the two dice is 7?</p><div class="choices"><div class="choice"><strong>F.</strong> <span class="frac"><span class="num">1</span><span class="den">12</span></span></div><div class="choice"><strong>G.</strong> <span class="frac"><span class="num">1</span><span class="den">9</span></span></div><div class="choice"><strong>H.</strong> <span class="frac"><span class="num">1</span><span class="den">6</span></span></div><div class="choice"><strong>J.</strong> <span class="frac"><span class="num">7</span><span class="den">36</span></span></div><div class="choice"><strong>K.</strong> <span class="frac"><span class="num">1</span><span class="den">3</span></span></div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 7</span><span class="q-topic">Number &amp; Quantity &bull; i</span></div><p class="q-prompt">Given <i>i</i><sup>2</sup> = &minus;1, what is <i>i</i><sup>25</sup>?</p><div class="choices"><div class="choice"><strong>A.</strong> 1</div><div class="choice"><strong>B.</strong> &minus;1</div><div class="choice"><strong>C.</strong> <i>i</i></div><div class="choice"><strong>D.</strong> &minus;<i>i</i></div><div class="choice"><strong>E.</strong> 25<i>i</i></div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 8</span><span class="q-topic">Algebra &bull; Inequalities</span></div><p class="q-prompt">If &minus;3(<i>x</i> &minus; 2) &ge; 15, what is the greatest possible value of <i>x</i>?</p><div class="choices"><div class="choice"><strong>F.</strong> &minus;7</div><div class="choice"><strong>G.</strong> &minus;5</div><div class="choice"><strong>H.</strong> &minus;3</div><div class="choice"><strong>J.</strong> 3</div><div class="choice"><strong>K.</strong> 7</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 9</span><span class="q-topic">Essential Skills &bull; Ratios</span></div><p class="q-prompt">A recipe requires 3 cups of sugar for every 4 cups of flour. If a baker uses 10 cups of flour, how many cups of sugar are needed?</p><div class="choices"><div class="choice"><strong>A.</strong> 6.5</div><div class="choice"><strong>B.</strong> 7.5</div><div class="choice"><strong>C.</strong> 8.0</div><div class="choice"><strong>D.</strong> 9.0</div><div class="choice"><strong>E.</strong> 13.3</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 10</span><span class="q-topic">Modeling &bull; Geometry</span></div><p class="q-prompt">A rectangular pool is 25 feet long and 15 feet wide. A 3-foot-wide deck surrounds the pool on all sides. What is the area of the deck alone, in square feet?</p><div class="choices"><div class="choice"><strong>F.</strong> 120</div><div class="choice"><strong>G.</strong> 240</div><div class="choice"><strong>H.</strong> 276</div><div class="choice"><strong>J.</strong> 375</div><div class="choice"><strong>K.</strong> 651</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 11</span><span class="q-topic">Functions &bull; Domain</span></div><p class="q-prompt">What is the domain of <i>g</i>(<i>x</i>) = &radic;(2<i>x</i> &minus; 10)?</p><div class="choices"><div class="choice"><strong>A.</strong> <i>x</i> &ge; &minus;5</div><div class="choice"><strong>B.</strong> <i>x</i> &gt; 5</div><div class="choice"><strong>C.</strong> <i>x</i> &ge; 5</div><div class="choice"><strong>D.</strong> <i>x</i> &ge; 10</div><div class="choice"><strong>E.</strong> All reals</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 12</span><span class="q-topic">Geometry &bull; Angles</span></div><p class="q-prompt">Each interior angle of a regular polygon measures 135&deg;. How many sides does the polygon have?</p><div class="choices"><div class="choice"><strong>F.</strong> 6</div><div class="choice"><strong>G.</strong> 7</div><div class="choice"><strong>H.</strong> 8</div><div class="choice"><strong>J.</strong> 9</div><div class="choice"><strong>K.</strong> 10</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 13</span><span class="q-topic">Algebra &bull; Systems</span></div><p class="q-prompt">If 2<i>x</i> + 5<i>y</i> = 26 and <i>x</i> &minus; <i>y</i> = &minus;1, what is the value of <i>x</i> + <i>y</i>?</p><div class="choices"><div class="choice"><strong>A.</strong> 5</div><div class="choice"><strong>B.</strong> 6</div><div class="choice"><strong>C.</strong> 7</div><div class="choice"><strong>D.</strong> 8</div><div class="choice"><strong>E.</strong> 9</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 14</span><span class="q-topic">Number &amp; Quantity &bull; Exponents</span></div><p class="q-prompt">If 3<sup><i>a</i></sup> = 5 and 3<sup><i>b</i></sup> = 7, what is the value of 3<sup><i>a</i> + <i>b</i></sup>?</p><div class="choices"><div class="choice"><strong>F.</strong> 12</div><div class="choice"><strong>G.</strong> 35</div><div class="choice"><strong>H.</strong> 3<sup>12</sup></div><div class="choice"><strong>J.</strong> 3<sup>35</sup></div><div class="choice"><strong>K.</strong> 105</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 15</span><span class="q-topic">Statistics &bull; Permutations</span></div><p class="q-prompt">In how many distinct ways can 4 different books be arranged side by side on a shelf?</p><div class="choices"><div class="choice"><strong>A.</strong> 4</div><div class="choice"><strong>B.</strong> 12</div><div class="choice"><strong>C.</strong> 16</div><div class="choice"><strong>D.</strong> 24</div><div class="choice"><strong>E.</strong> 256</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 16</span><span class="q-topic">Essential Skills &bull; Averages</span></div><p class="q-prompt">On 3 tests, Leo's average score was 82. What must he average on his next 2 tests so that his overall 5-test average is 86?</p><div class="choices"><div class="choice"><strong>F.</strong> 88</div><div class="choice"><strong>G.</strong> 90</div><div class="choice"><strong>H.</strong> 92</div><div class="choice"><strong>J.</strong> 94</div><div class="choice"><strong>K.</strong> 96</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 17</span><span class="q-topic">Geometry &bull; Midpoint/Dist</span></div><p class="q-prompt">What is the slope of the perpendicular bisector of the segment joining (1, 2) and (5, 10)?</p><div class="choices"><div class="choice"><strong>A.</strong> &minus;2</div><div class="choice"><strong>B.</strong> &minus;<span class="frac"><span class="num">1</span><span class="den">2</span></span></div><div class="choice"><strong>C.</strong> <span class="frac"><span class="num">1</span><span class="den">2</span></span></div><div class="choice"><strong>D.</strong> 2</div><div class="choice"><strong>E.</strong> 4</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 18</span><span class="q-topic">Modeling &bull; Word Problem</span></div><p class="q-prompt">A tank is <span class="frac"><span class="num">1</span><span class="den">4</span></span> full of water. After 15 gallons are added, the tank is <span class="frac"><span class="num">5</span><span class="den">8</span></span> full. What is the total capacity of the tank, in gallons?</p><div class="choices"><div class="choice"><strong>F.</strong> 24</div><div class="choice"><strong>G.</strong> 32</div><div class="choice"><strong>H.</strong> 40</div><div class="choice"><strong>J.</strong> 48</div><div class="choice"><strong>K.</strong> 60</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 19</span><span class="q-topic">Functions &bull; Exponential</span></div><p class="q-prompt">A car bought for $24,000 depreciates by 15% each year. Which expression gives its value after <i>t</i> years?</p><div class="choices wide"><div class="choice"><strong>A.</strong> 24,000(0.15)<sup><i>t</i></sup></div><div class="choice"><strong>B.</strong> 24,000(0.85)<sup><i>t</i></sup></div><div class="choice"><strong>C.</strong> 24,000(1.15)<sup><i>t</i></sup></div><div class="choice"><strong>D.</strong> 24,000 &minus; 0.15<i>t</i></div><div class="choice"><strong>E.</strong> 24,000(0.85<i>t</i>)</div></div></article>
+
+  <article class="question-card"><div class="q-top"><span class="q-num">Question 20</span><span class="q-topic">Algebra &bull; Rational</span></div><p class="q-prompt">For <i>x</i> &ne; &plusmn;2, what is <span class="frac"><span class="num"><i>x</i><sup>2</sup> &minus; 4</span><span class="den"><i>x</i><sup>2</sup> &minus; 4<i>x</i> + 4</span></span> in simplest form?</p><div class="choices wide"><div class="choice"><strong>F.</strong> <span class="frac"><span class="num"><i>x</i> + 2</span><span class="den"><i>x</i> &minus; 2</span></span></div><div class="choice"><strong>G.</strong> <span class="frac"><span class="num"><i>x</i> &minus; 2</span><span class="den"><i>x</i> + 2</span></span></div><div class="choice"><strong>H.</strong> <span class="frac"><span class="num">1</span><span class="den"><i>x</i> &minus; 1</span></span></div><div class="choice"><strong>J.</strong> <span class="frac"><span class="num">&minus;1</span><span class="den">&minus;<i>x</i> + 1</span></span></div><div class="choice"><strong>K.</strong> <span class="frac"><span class="num"><i>x</i> + 2</span><span class="den"><i>x</i> + 2</span></span></div></div></article>
+
+  <div class="section-header"><h2>ACT Math Error Log (Sprint #3)</h2><span class="section-tag">Categorize Every Miss</span></div>
+  <table class="log-table">
+    <thead><tr><th style="width: 10%;">Q#</th><th style="width: 22%;">ACT Category</th><th style="width: 24%;">Error Type (Circle One)</th><th style="width: 44%;">Root Cause &amp; Rule to Remember</th></tr></thead>
+    <tbody>
+      <tr><td></td><td></td><td>Content &bull; Modeling &bull; Silly</td><td></td></tr>
+      <tr><td></td><td></td><td>Content &bull; Modeling &bull; Silly</td><td></td></tr>
+      <tr><td></td><td></td><td>Content &bull; Modeling &bull; Silly</td><td></td></tr>
+      <tr><td></td><td></td><td>Content &bull; Modeling &bull; Silly</td><td></td></tr>
+      <tr><td></td><td></td><td>Content &bull; Modeling &bull; Silly</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <footer class="doc-footer">
+    <span>Week 4 &bull; Practice Packet 3 &bull; Final Timed Capstone</span>
+    <span>Check your answers in <strong>week-4-answer-key-3.pdf</strong></span>
+  </footer>
+</body>
+</html>
