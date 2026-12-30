@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 1 Practice Packet 6 — Essential Skills &amp; Modeling: Timed Speed Test</title>
+  <style>
+    :root {
+      --color-primary: #273c2c;
+      --color-secondary: #626868;
+      --color-muted: #939196;
+      --color-accent: #d3c1d2;
+      --color-canvas: #ffe2fe;
+      --color-surface: #ffffff;
+    }
+    @page { size: letter; margin: 0.55in 0.6in 0.6in; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 9.8pt;
+      line-height: 1.46;
+      color: var(--color-primary);
+      background-color: var(--color-surface);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .hero {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      padding: 15px 20px;
+      border-radius: 10px;
+      border-bottom: 4px solid var(--color-accent);
+      margin-bottom: 14px;
+    }
+    .hero-kicker {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 16pt;
+      line-height: 1.2;
+      color: var(--color-canvas);
+    }
+    .hero p { margin: 0; font-size: 9.2pt; color: var(--color-surface); }
+    .meta-bar { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .meta-pill {
+      background-color: rgba(255, 226, 254, 0.14);
+      border: 1px solid var(--color-accent);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 8.4pt;
+      color: var(--color-canvas);
+    }
+    .meta-pill strong { color: var(--color-surface); }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--color-accent);
+      padding-bottom: 4px;
+      margin: 14px 0 10px;
+      break-after: avoid;
+    }
+    .section-header h2 { margin: 0; font-size: 12pt; color: var(--color-primary); }
+    .section-tag {
+      background-color: var(--color-accent);
+      color: var(--color-primary);
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .question-card {
+      border: 1px solid var(--color-muted);
+      border-radius: 8px;
+      padding: 9px 13px;
+      margin-bottom: 9px;
+      background-color: var(--color-surface);
+      break-inside: avoid;
+    }
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .q-num { font-weight: 700; font-size: 9.5pt; color: var(--color-primary); }
+    .q-topic {
+      font-size: 7.5pt;
+      font-weight: 600;
+      background-color: var(--color-canvas);
+      color: var(--color-primary);
+      border: 1px solid var(--color-accent);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .q-prompt { margin: 0 0 6px; color: var(--color-primary); }
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      font-size: 8.9pt;
+      color: var(--color-secondary);
+    }
+    .choices.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice {
+      padding: 3px 6px;
+      border: 1px solid var(--color-accent);
+      border-radius: 5px;
+      background-color: rgba(255, 226, 254, 0.25);
+    }
+    .choice strong { color: var(--color-primary); }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      break-inside: avoid;
+    }
+    .quick-cell {
+      border: 1px solid var(--color-muted);
+      border-radius: 6px;
+      padding: 4px 8px;
+      background-color: var(--color-canvas);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.8pt;
+    }
+    .quick-cell .q-id { color: var(--color-secondary); font-weight: 600; }
+    .quick-cell .ans {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 8.2pt;
+    }
+    .solution-card {
+      border: 1px solid var(--color-muted);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      background-color: var(--color-surface);
+      break-inside: avoid;
+    }
+    .sol-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+    .sol-title { font-weight: 700; color: var(--color-primary); font-size: 9.5pt; }
+    .sol-badges { display: flex; gap: 6px; align-items: center; }
+    .badge-topic {
+      background-color: var(--color-accent);
+      color: var(--color-primary);
+      font-size: 7.4pt;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .badge-ans {
+      background-color: var(--color-primary);
+      color: var(--color-canvas);
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+    .sol-body { margin: 0; color: var(--color-secondary); font-size: 9pt; }
+    .sol-body strong { color: var(--color-primary); }
+    table.log-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 8.6pt;
+      break-inside: avoid;
+    }
+    table.log-table th {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      padding: 6px 8px;
+      text-align: left;
+    }
+    table.log-table td {
+      border: 1px solid var(--color-muted);
+      padding: 11px 8px;
+      color: var(--color-secondary);
+    }
+    table.log-table tr:nth-child(even) td { background-color: rgba(255, 226, 254, 0.28); }
+    .doc-footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--color-muted);
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: var(--color-secondary);
+    }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-kicker">ACT Math 4-Week Study Plan &bull; Week 1 &bull; Packet 6</div>
+    <h1>Essential Skills & Modeling: Timed Speed Test</h1>
+    <p>15-minute timed capstone for Week 1 covering all Essential Skills & Modeling sub-topics.</p>
+    <div class="meta-bar">
+      <div class="meta-pill"><strong>Target Time:</strong> 15 Minutes</div>
+<div class="meta-pill"><strong>Goal Score:</strong> 13+ / 15 (85%+)</div>
+    </div>
+  </header>
+
+  <div class="section-header"><h2>Week 1 Timed Speed Test (Q1–Q15)</h2><span class="section-tag">Packet 6</span></div>
+
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 1</span><span class="q-topic">Percents</span></div>
+    <p class="q-prompt">What is 15% of 280?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 36</div>
+<div class="choice"><strong>B.</strong> 40</div>
+<div class="choice"><strong>C.</strong> 42</div>
+<div class="choice"><strong>D.</strong> 44</div>
+<div class="choice"><strong>E.</strong> 48</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 2</span><span class="q-topic">Proportions</span></div>
+    <p class="q-prompt">If 5 binders cost $18.75, how much do 8 binders cost?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> $26.00</div>
+<div class="choice"><strong>G.</strong> $28.50</div>
+<div class="choice"><strong>H.</strong> $30.00</div>
+<div class="choice"><strong>J.</strong> $31.25</div>
+<div class="choice"><strong>K.</strong> $32.00</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 3</span><span class="q-topic">Average</span></div>
+    <p class="q-prompt">The average of 3, 7, 11, and <i>k</i> is 9. What is <i>k</i>?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 13</div>
+<div class="choice"><strong>B.</strong> 14</div>
+<div class="choice"><strong>C.</strong> 15</div>
+<div class="choice"><strong>D.</strong> 16</div>
+<div class="choice"><strong>E.</strong> 17</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 4</span><span class="q-topic">Unit Conversion</span></div>
+    <p class="q-prompt">A car travels 60 miles per hour. How many feet does it travel in 1 second? (1 mile = 5,280 feet)</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 44</div>
+<div class="choice"><strong>G.</strong> 66</div>
+<div class="choice"><strong>H.</strong> 88</div>
+<div class="choice"><strong>J.</strong> 110</div>
+<div class="choice"><strong>K.</strong> 132</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 5</span><span class="q-topic">Percent Change</span></div>
+    <p class="q-prompt">A ticket price rises from $25 to $31. What is the percent increase?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 18%</div>
+<div class="choice"><strong>B.</strong> 20%</div>
+<div class="choice"><strong>C.</strong> 24%</div>
+<div class="choice"><strong>D.</strong> 25%</div>
+<div class="choice"><strong>E.</strong> 30%</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 6</span><span class="q-topic">Geometry Word Prob</span></div>
+    <p class="q-prompt">A square garden has an area of 144 sq ft. How many feet of fencing are needed to enclose it?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 24</div>
+<div class="choice"><strong>G.</strong> 36</div>
+<div class="choice"><strong>H.</strong> 48</div>
+<div class="choice"><strong>J.</strong> 64</div>
+<div class="choice"><strong>K.</strong> 72</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 7</span><span class="q-topic">Modeling • PIN</span></div>
+    <p class="q-prompt">If <i>x</i> is 40% of <i>y</i>, then <i>y</i> is what percent of <i>x</i>?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 140%</div>
+<div class="choice"><strong>B.</strong> 160%</div>
+<div class="choice"><strong>C.</strong> 200%</div>
+<div class="choice"><strong>D.</strong> 250%</div>
+<div class="choice"><strong>E.</strong> 400%</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 8</span><span class="q-topic">Modeling • System</span></div>
+    <p class="q-prompt">Tickets cost $7 for students and $10 for adults. If 25 tickets sold for $214, how many adult tickets were sold?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 11</div>
+<div class="choice"><strong>G.</strong> 12</div>
+<div class="choice"><strong>H.</strong> 13</div>
+<div class="choice"><strong>J.</strong> 14</div>
+<div class="choice"><strong>K.</strong> 15</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 9</span><span class="q-topic">Ratios</span></div>
+    <p class="q-prompt">A trail mix uses almonds, raisins, and chocolate chips in the ratio 4 : 3 : 2. How many ounces of raisins are in a 45-ounce bag?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 10</div>
+<div class="choice"><strong>B.</strong> 12</div>
+<div class="choice"><strong>C.</strong> 15</div>
+<div class="choice"><strong>D.</strong> 18</div>
+<div class="choice"><strong>E.</strong> 20</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 10</span><span class="q-topic">Surface Area</span></div>
+    <p class="q-prompt">A cube has a volume of 64 cubic cm. What is its total surface area, in square cm?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 32</div>
+<div class="choice"><strong>G.</strong> 48</div>
+<div class="choice"><strong>H.</strong> 64</div>
+<div class="choice"><strong>J.</strong> 96</div>
+<div class="choice"><strong>K.</strong> 128</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 11</span><span class="q-topic">Translate</span></div>
+    <p class="q-prompt">Twice a number increased by 9 is 3 less than 5 times the number. What is the number?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 2</div>
+<div class="choice"><strong>B.</strong> 3</div>
+<div class="choice"><strong>C.</strong> 4</div>
+<div class="choice"><strong>D.</strong> 5</div>
+<div class="choice"><strong>E.</strong> 6</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 12</span><span class="q-topic">Tip & Split</span></div>
+    <p class="q-prompt">Four friends split a $64 dinner bill and add a 15% tip. How much does each person pay?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> $16.00</div>
+<div class="choice"><strong>G.</strong> $18.00</div>
+<div class="choice"><strong>H.</strong> $18.40</div>
+<div class="choice"><strong>J.</strong> $19.20</div>
+<div class="choice"><strong>K.</strong> $20.00</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 13</span><span class="q-topic">Mode & Median</span></div>
+    <p class="q-prompt">In the set {5, 7, 7, 9, 12, 14}, what is the sum of the mode and the median?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 14</div>
+<div class="choice"><strong>B.</strong> 15</div>
+<div class="choice"><strong>C.</strong> 16</div>
+<div class="choice"><strong>D.</strong> 17</div>
+<div class="choice"><strong>E.</strong> 18</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 14</span><span class="q-topic">Scale</span></div>
+    <p class="q-prompt">A model airplane is built at a 1 : 48 scale. If the actual wingspan is 120 feet, what is the model's wingspan in inches?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 24</div>
+<div class="choice"><strong>G.</strong> 28</div>
+<div class="choice"><strong>H.</strong> 30</div>
+<div class="choice"><strong>J.</strong> 32</div>
+<div class="choice"><strong>K.</strong> 36</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 15</span><span class="q-topic">Modeling • Cost</span></div>
+    <p class="q-prompt">A streaming plan costs $12/month for the first 3 months and $16/month afterward. What is the total cost for 1 year?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> $144</div>
+<div class="choice"><strong>B.</strong> $168</div>
+<div class="choice"><strong>C.</strong> $180</div>
+<div class="choice"><strong>D.</strong> $192</div>
+<div class="choice"><strong>E.</strong> $204</div>
+    </div>
+  </article>
+
+
+  <footer class="doc-footer">
+    <span>Week 1 &bull; Practice Packet 6</span>
+    <span>Check your answers in <strong>week-1-answer-key-6.pdf</strong></span>
+  </footer>
+</body>
+</html>

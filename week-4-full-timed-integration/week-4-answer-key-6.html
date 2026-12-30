@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 4 Answer Key 6</title>
+  <style>
+    :root {
+      --color-primary: #273c2c;
+      --color-secondary: #626868;
+      --color-muted: #939196;
+      --color-accent: #d3c1d2;
+      --color-canvas: #ffe2fe;
+      --color-surface: #ffffff;
+    }
+    @page { size: letter; margin: 0.55in 0.6in 0.6in; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 9.8pt;
+      line-height: 1.46;
+      color: var(--color-primary);
+      background-color: var(--color-surface);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .hero {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      padding: 15px 20px;
+      border-radius: 10px;
+      border-bottom: 4px solid var(--color-accent);
+      margin-bottom: 14px;
+    }
+    .hero-kicker {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 16pt;
+      line-height: 1.2;
+      color: var(--color-canvas);
+    }
+    .hero p { margin: 0; font-size: 9.2pt; color: var(--color-surface); }
+    .meta-bar { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .meta-pill {
+      background-color: rgba(255, 226, 254, 0.14);
+      border: 1px solid var(--color-accent);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 8.4pt;
+      color: var(--color-canvas);
+    }
+    .meta-pill strong { color: var(--color-surface); }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--color-accent);
+      padding-bottom: 4px;
+      margin: 14px 0 10px;
+      break-after: avoid;
+    }
+    .section-header h2 { margin: 0; font-size: 12pt; color: var(--color-primary); }
+    .section-tag {
+      background-color: var(--color-accent);
+      color: var(--color-primary);
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .question-card {
+      border: 1px solid var(--color-muted);
+      border-radius: 8px;
+      padding: 9px 13px;
+      margin-bottom: 9px;
+      background-color: var(--color-surface);
+      break-inside: avoid;
+    }
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .q-num { font-weight: 700; font-size: 9.5pt; color: var(--color-primary); }
+    .q-topic {
+      font-size: 7.5pt;
+      font-weight: 600;
+      background-color: var(--color-canvas);
+      color: var(--color-primary);
+      border: 1px solid var(--color-accent);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .q-prompt { margin: 0 0 6px; color: var(--color-primary); }
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      font-size: 8.9pt;
+      color: var(--color-secondary);
+    }
+    .choices.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice {
+      padding: 3px 6px;
+      border: 1px solid var(--color-accent);
+      border-radius: 5px;
+      background-color: rgba(255, 226, 254, 0.25);
+    }
+    .choice strong { color: var(--color-primary); }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      break-inside: avoid;
+    }
+    .quick-cell {
+      border: 1px solid var(--color-muted);
+      border-radius: 6px;
+      padding: 4px 8px;
+      background-color: var(--color-canvas);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.8pt;
+    }
+    .quick-cell .q-id { color: var(--color-secondary); font-weight: 600; }
+    .quick-cell .ans {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 8.2pt;
+    }
+    .solution-card {
+      border: 1px solid var(--color-muted);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      background-color: var(--color-surface);
+      break-inside: avoid;
+    }
+    .sol-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+    .sol-title { font-weight: 700; color: var(--color-primary); font-size: 9.5pt; }
+    .sol-badges { display: flex; gap: 6px; align-items: center; }
+    .badge-topic {
+      background-color: var(--color-accent);
+      color: var(--color-primary);
+      font-size: 7.4pt;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .badge-ans {
+      background-color: var(--color-primary);
+      color: var(--color-canvas);
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+    .sol-body { margin: 0; color: var(--color-secondary); font-size: 9pt; }
+    .sol-body strong { color: var(--color-primary); }
+    table.log-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 8.6pt;
+      break-inside: avoid;
+    }
+    table.log-table th {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      padding: 6px 8px;
+      text-align: left;
+    }
+    table.log-table td {
+      border: 1px solid var(--color-muted);
+      padding: 11px 8px;
+      color: var(--color-secondary);
+    }
+    table.log-table tr:nth-child(even) td { background-color: rgba(255, 226, 254, 0.28); }
+    .doc-footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--color-muted);
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: var(--color-secondary);
+    }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-kicker">ACT Math 4-Week Study Plan &bull; Week 4 &bull; Answer Key 6</div>
+    <h1>Packet 6 Answer Key &amp; Worked Explanations</h1>
+    <p>Grade <strong>Week 4 Practice Packet 6</strong> and log any missed questions.</p>
+  </header>
+
+  <div class="section-header"><h2>Quick-Check Answer Grid</h2><span class="section-tag">Week 4 &bull; Packet 6</span></div>
+  <div class="quick-grid">
+    <div class="quick-cell"><span class="q-id">Q1</span><span class="ans">B</span></div>
+<div class="quick-cell"><span class="q-id">Q2</span><span class="ans">H</span></div>
+<div class="quick-cell"><span class="q-id">Q3</span><span class="ans">B</span></div>
+<div class="quick-cell"><span class="q-id">Q4</span><span class="ans">H</span></div>
+<div class="quick-cell"><span class="q-id">Q5</span><span class="ans">A</span></div>
+<div class="quick-cell"><span class="q-id">Q6</span><span class="ans">F</span></div>
+<div class="quick-cell"><span class="q-id">Q7</span><span class="ans">B</span></div>
+<div class="quick-cell"><span class="q-id">Q8</span><span class="ans">G</span></div>
+<div class="quick-cell"><span class="q-id">Q9</span><span class="ans">C</span></div>
+<div class="quick-cell"><span class="q-id">Q10</span><span class="ans">H</span></div>
+<div class="quick-cell"><span class="q-id">Q11</span><span class="ans">B</span></div>
+<div class="quick-cell"><span class="q-id">Q12</span><span class="ans">G</span></div>
+<div class="quick-cell"><span class="q-id">Q13</span><span class="ans">A</span></div>
+<div class="quick-cell"><span class="q-id">Q14</span><span class="ans">F</span></div>
+<div class="quick-cell"><span class="q-id">Q15</span><span class="ans">C</span></div>
+<div class="quick-cell"><span class="q-id">Q16</span><span class="ans">H</span></div>
+<div class="quick-cell"><span class="q-id">Q17</span><span class="ans">C</span></div>
+<div class="quick-cell"><span class="q-id">Q18</span><span class="ans">G</span></div>
+<div class="quick-cell"><span class="q-id">Q19</span><span class="ans">D</span></div>
+<div class="quick-cell"><span class="q-id">Q20</span><span class="ans">H</span></div>
+  </div>
+
+  <div class="section-header"><h2>Worked Explanations</h2><span class="section-tag">Step-by-Step</span></div>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 1</span><div class="sol-badges"><span class="badge-topic">Essential Skills • Speed</span><span class="badge-ans">Answer: B</span></div></div><p class="sol-body">30 miles / 2.5 hours = <strong>12 mph</strong>.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 2</span><div class="sol-badges"><span class="badge-topic">Algebra • Quadratic</span><span class="badge-ans">Answer: H</span></div></div><p class="sol-body">(<i>x</i> + 4)<sup>2</sup> = <i>x</i><sup>2</sup> + 8<i>x</i> + 16 &rarr; <strong><i>k</i> = 8</strong>.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 3</span><div class="sol-badges"><span class="badge-topic">Modeling • Percent</span><span class="badge-ans">Answer: B</span></div></div><p class="sol-body">60 &times; 1.40 = 84. 84 &times; 0.75 = <strong>$63</strong>.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 4</span><div class="sol-badges"><span class="badge-topic">Geometry • Parallel</span><span class="badge-ans">Answer: H</span></div></div><p class="sol-body">180&deg; &minus; 52&deg; = <strong>128&deg;</strong>.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 5</span><div class="sol-badges"><span class="badge-topic">Functions • Inverse</span><span class="badge-ans">Answer: A</span></div></div><p class="sol-body">2<i>x</i><sup>3</sup> + 1 = 17 &rarr; <i>x</i><sup>3</sup> = 8 &rarr; <strong><i>x</i> = 2</strong>.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 6</span><div class="sol-badges"><span class="badge-topic">Statistics • Prob</span><span class="badge-ans">Answer: F</span></div></div><p class="sol-body">(5/8) &times; (4/7) = 20/56 = <strong>5/14</strong>.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 7</span><div class="sol-badges"><span class="badge-topic">Number & Quantity • Log</span><span class="badge-ans">Answer: B</span></div></div><p class="sol-body">10<sup>&minus;3</sup> = 0.001 &rarr; <strong>&minus;3</strong>.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 8</span><div class="sol-badges"><span class="badge-topic">Algebra • Abs Value</span><span class="badge-ans">Answer: G</span></div></div><p class="sol-body"><i>x</i> = 5 and <i>x</i> = &minus;4. Sum = 5 + (&minus;4) = <strong>1</strong>.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 9</span><div class="sol-badges"><span class="badge-topic">Geometry • Circle</span><span class="badge-ans">Answer: C</span></div></div><p class="sol-body">&radic;81 = <strong>9</strong>.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 10</span><div class="sol-badges"><span class="badge-topic">Essential Skills • Mean</span><span class="badge-ans">Answer: H</span></div></div><p class="sol-body">Sum of 5 = 100. Other 4 = 100 &minus; 32 = 68. Mean = 68 / 4 = <strong>17</strong>.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 11</span><div class="sol-badges"><span class="badge-topic">Modeling • System</span><span class="badge-ans">Answer: B</span></div></div><p class="sol-body">Subtract: 2 pens = $4 &rarr; <strong>$2.00</strong>.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 12</span><div class="sol-badges"><span class="badge-topic">Functions • Seq</span><span class="badge-ans">Answer: G</span></div></div><p class="sol-body">80, 40, 20, 10, <strong>5</strong>.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 13</span><div class="sol-badges"><span class="badge-topic">Number & Quantity • Exp</span><span class="badge-ans">Answer: A</span></div></div><p class="sol-body">64 = 2<sup>6</sup> &rarr; 3<i>x</i> = 6 &rarr; <strong><i>x</i> = 2</strong>.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 14</span><div class="sol-badges"><span class="badge-topic">Algebra • Perp</span><span class="badge-ans">Answer: F</span></div></div><p class="sol-body">Slope of line = 2/3. Perpendicular = <strong>&minus;3/2</strong>.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 15</span><div class="sol-badges"><span class="badge-topic">Geometry • Area</span><span class="badge-ans">Answer: C</span></div></div><p class="sol-body">Area = (<i>d</i><sub>1</sub><i>d</i><sub>2</sub>)/2 = (10 &times; 16)/2 = <strong>80</strong>.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 16</span><div class="sol-badges"><span class="badge-topic">Statistics • Counting</span><span class="badge-ans">Answer: H</span></div></div><p class="sol-body">4! = <strong>24</strong>.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 17</span><div class="sol-badges"><span class="badge-topic">Functions • Asymptote</span><span class="badge-ans">Answer: C</span></div></div><p class="sol-body">10 / 5 = <strong><i>y</i> = 2</strong>.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 18</span><div class="sol-badges"><span class="badge-topic">Modeling • Ratio</span><span class="badge-ans">Answer: G</span></div></div><p class="sol-body">5 parts = 75 &rarr; 1 part = <strong>15</strong> lb.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 19</span><div class="sol-badges"><span class="badge-topic">Geometry • Trig</span><span class="badge-ans">Answer: D</span></div></div><p class="sol-body"><i>BC</i> = 25 &times; 0.8 = <strong>20</strong>.</p></article>
+  <article class="solution-card"><div class="sol-header"><span class="sol-title">Question 20</span><div class="sol-badges"><span class="badge-topic">Number & Quantity • Complex</span><span class="badge-ans">Answer: H</span></div></div><p class="sol-body">1 + 2<i>i</i> + <i>i</i><sup>2</sup> = 1 + 2<i>i</i> &minus; 1 = <strong>2<i>i</i></strong>.</p></article>
+
+  <footer class="doc-footer">
+    <span>Week 4 &bull; Answer Key 6</span>
+    <span>ACT Math 4-Week Study Plan</span>
+  </footer>
+</body>
+</html>

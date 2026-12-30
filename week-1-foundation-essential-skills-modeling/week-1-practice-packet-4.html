@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 1 Practice Packet 4 — Essential Skills &amp; Modeling: Ratios, Percents &amp; Rates</title>
+  <style>
+    :root {
+      --color-primary: #273c2c;
+      --color-secondary: #626868;
+      --color-muted: #939196;
+      --color-accent: #d3c1d2;
+      --color-canvas: #ffe2fe;
+      --color-surface: #ffffff;
+    }
+    @page { size: letter; margin: 0.55in 0.6in 0.6in; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 9.8pt;
+      line-height: 1.46;
+      color: var(--color-primary);
+      background-color: var(--color-surface);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .hero {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      padding: 15px 20px;
+      border-radius: 10px;
+      border-bottom: 4px solid var(--color-accent);
+      margin-bottom: 14px;
+    }
+    .hero-kicker {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 16pt;
+      line-height: 1.2;
+      color: var(--color-canvas);
+    }
+    .hero p { margin: 0; font-size: 9.2pt; color: var(--color-surface); }
+    .meta-bar { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .meta-pill {
+      background-color: rgba(255, 226, 254, 0.14);
+      border: 1px solid var(--color-accent);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 8.4pt;
+      color: var(--color-canvas);
+    }
+    .meta-pill strong { color: var(--color-surface); }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--color-accent);
+      padding-bottom: 4px;
+      margin: 14px 0 10px;
+      break-after: avoid;
+    }
+    .section-header h2 { margin: 0; font-size: 12pt; color: var(--color-primary); }
+    .section-tag {
+      background-color: var(--color-accent);
+      color: var(--color-primary);
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .question-card {
+      border: 1px solid var(--color-muted);
+      border-radius: 8px;
+      padding: 9px 13px;
+      margin-bottom: 9px;
+      background-color: var(--color-surface);
+      break-inside: avoid;
+    }
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .q-num { font-weight: 700; font-size: 9.5pt; color: var(--color-primary); }
+    .q-topic {
+      font-size: 7.5pt;
+      font-weight: 600;
+      background-color: var(--color-canvas);
+      color: var(--color-primary);
+      border: 1px solid var(--color-accent);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .q-prompt { margin: 0 0 6px; color: var(--color-primary); }
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      font-size: 8.9pt;
+      color: var(--color-secondary);
+    }
+    .choices.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice {
+      padding: 3px 6px;
+      border: 1px solid var(--color-accent);
+      border-radius: 5px;
+      background-color: rgba(255, 226, 254, 0.25);
+    }
+    .choice strong { color: var(--color-primary); }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      break-inside: avoid;
+    }
+    .quick-cell {
+      border: 1px solid var(--color-muted);
+      border-radius: 6px;
+      padding: 4px 8px;
+      background-color: var(--color-canvas);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.8pt;
+    }
+    .quick-cell .q-id { color: var(--color-secondary); font-weight: 600; }
+    .quick-cell .ans {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 8.2pt;
+    }
+    .solution-card {
+      border: 1px solid var(--color-muted);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      background-color: var(--color-surface);
+      break-inside: avoid;
+    }
+    .sol-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+    .sol-title { font-weight: 700; color: var(--color-primary); font-size: 9.5pt; }
+    .sol-badges { display: flex; gap: 6px; align-items: center; }
+    .badge-topic {
+      background-color: var(--color-accent);
+      color: var(--color-primary);
+      font-size: 7.4pt;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .badge-ans {
+      background-color: var(--color-primary);
+      color: var(--color-canvas);
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+    .sol-body { margin: 0; color: var(--color-secondary); font-size: 9pt; }
+    .sol-body strong { color: var(--color-primary); }
+    table.log-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 8.6pt;
+      break-inside: avoid;
+    }
+    table.log-table th {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      padding: 6px 8px;
+      text-align: left;
+    }
+    table.log-table td {
+      border: 1px solid var(--color-muted);
+      padding: 11px 8px;
+      color: var(--color-secondary);
+    }
+    table.log-table tr:nth-child(even) td { background-color: rgba(255, 226, 254, 0.28); }
+    .doc-footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--color-muted);
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: var(--color-secondary);
+    }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-kicker">ACT Math 4-Week Study Plan &bull; Week 1 &bull; Packet 4</div>
+    <h1>Essential Skills & Modeling: Ratios, Percents & Rates</h1>
+    <p>15 targeted questions on unit pricing, percent error, direct variation, work rates, and Modeling.</p>
+    <div class="meta-bar">
+      <div class="meta-pill"><strong>Target Time:</strong> 15 Minutes</div>
+<div class="meta-pill"><strong>Goal Score:</strong> 13+ / 15 (85%+)</div>
+    </div>
+  </header>
+
+  <div class="section-header"><h2>Essential Skills & Modeling Drill (Q1–Q15)</h2><span class="section-tag">Packet 4</span></div>
+
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 1</span><span class="q-topic">Unit Pricing</span></div>
+    <p class="q-prompt">A 16-ounce bottle of olive oil costs $9.60. A 24-ounce bottle of the same oil costs $13.20. How much less per ounce does the 24-ounce bottle cost?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> $0.05</div>
+<div class="choice"><strong>B.</strong> $0.08</div>
+<div class="choice"><strong>C.</strong> $0.10</div>
+<div class="choice"><strong>D.</strong> $0.12</div>
+<div class="choice"><strong>E.</strong> $0.15</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 2</span><span class="q-topic">Percent Error</span></div>
+    <p class="q-prompt">A student estimates a hallway's length to be 46 feet. The actual length is 50 feet. What is the percent error of the student's estimate?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 4%</div>
+<div class="choice"><strong>G.</strong> 6%</div>
+<div class="choice"><strong>H.</strong> 8%</div>
+<div class="choice"><strong>J.</strong> 8.7%</div>
+<div class="choice"><strong>K.</strong> 10%</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 3</span><span class="q-topic">Direct Variation</span></div>
+    <p class="q-prompt">If <i>y</i> varies directly as <i>x</i>, and <i>y</i> = 28 when <i>x</i> = 4, what is <i>y</i> when <i>x</i> = 11?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 44</div>
+<div class="choice"><strong>B.</strong> 56</div>
+<div class="choice"><strong>C.</strong> 77</div>
+<div class="choice"><strong>D.</strong> 84</div>
+<div class="choice"><strong>E.</strong> 112</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 4</span><span class="q-topic">Sales Tax</span></div>
+    <p class="q-prompt">A bicycle costs $240 before tax. If the total price including sales tax is $256.80, what is the sales tax rate?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 6.0%</div>
+<div class="choice"><strong>G.</strong> 6.5%</div>
+<div class="choice"><strong>H.</strong> 7.0%</div>
+<div class="choice"><strong>J.</strong> 7.5%</div>
+<div class="choice"><strong>K.</strong> 8.0%</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 5</span><span class="q-topic">Work Rate</span></div>
+    <p class="q-prompt">Maya can paint a fence in 6 hours, and Leo can paint the same fence in 3 hours. Working together, how many hours will it take them to paint the fence?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 1.5</div>
+<div class="choice"><strong>B.</strong> 2.0</div>
+<div class="choice"><strong>C.</strong> 2.5</div>
+<div class="choice"><strong>D.</strong> 3.0</div>
+<div class="choice"><strong>E.</strong> 4.5</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 6</span><span class="q-topic">Mean & Missing Value</span></div>
+    <p class="q-prompt">The average of 4 test scores is 85. After a 5th test is added, the average drops to 82. What was the 5th test score?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 68</div>
+<div class="choice"><strong>G.</strong> 70</div>
+<div class="choice"><strong>H.</strong> 72</div>
+<div class="choice"><strong>J.</strong> 74</div>
+<div class="choice"><strong>K.</strong> 78</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 7</span><span class="q-topic">Scale Drawing</span></div>
+    <p class="q-prompt">On a floor plan, 0.25 inch represents 3 feet. A hallway is 1.75 inches long on the plan. How many feet long is the actual hallway?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 15</div>
+<div class="choice"><strong>B.</strong> 18</div>
+<div class="choice"><strong>C.</strong> 21</div>
+<div class="choice"><strong>D.</strong> 24</div>
+<div class="choice"><strong>E.</strong> 27</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 8</span><span class="q-topic">Unit Conversion</span></div>
+    <p class="q-prompt">A faucet leaks 2 fluid ounces of water every 5 minutes. At this rate, how many cups of water leak in 2 hours? (1 cup = 8 fluid ounces)</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 4</div>
+<div class="choice"><strong>G.</strong> 5</div>
+<div class="choice"><strong>H.</strong> 6</div>
+<div class="choice"><strong>J.</strong> 8</div>
+<div class="choice"><strong>K.</strong> 12</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 9</span><span class="q-topic">Multi-Step Area</span></div>
+    <p class="q-prompt">A rectangular rug is 9 feet by 12 feet and is centered in a rectangular room that is 13 feet by 16 feet. How many square feet of the floor are NOT covered by the rug?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 96</div>
+<div class="choice"><strong>B.</strong> 100</div>
+<div class="choice"><strong>C.</strong> 108</div>
+<div class="choice"><strong>D.</strong> 112</div>
+<div class="choice"><strong>E.</strong> 120</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 10</span><span class="q-topic">Volume</span></div>
+    <p class="q-prompt">A fish tank is 20 inches long, 10 inches wide, and 12 inches high. If it is filled to 75% of its height, how many cubic inches of water are in the tank?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 1,200</div>
+<div class="choice"><strong>G.</strong> 1,600</div>
+<div class="choice"><strong>H.</strong> 1,800</div>
+<div class="choice"><strong>J.</strong> 2,000</div>
+<div class="choice"><strong>K.</strong> 2,400</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 11</span><span class="q-topic">Modeling • Translate</span></div>
+    <p class="q-prompt">Eight less than 4 times a number <i>n</i> is 36. What is the value of 3<i>n</i> &minus; 2?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 29</div>
+<div class="choice"><strong>B.</strong> 31</div>
+<div class="choice"><strong>C.</strong> 33</div>
+<div class="choice"><strong>D.</strong> 35</div>
+<div class="choice"><strong>E.</strong> 41</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 12</span><span class="q-topic">Modeling • PIN</span></div>
+    <p class="q-prompt">If <i>p</i> notebooks cost <i>d</i> dollars total, how many dollars will 5 notebooks cost at the same rate?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 5<i>pd</i></div>
+<div class="choice"><strong>G.</strong> 5<i>d</i> / <i>p</i></div>
+<div class="choice"><strong>H.</strong> 5<i>p</i> / <i>d</i></div>
+<div class="choice"><strong>J.</strong> <i>d</i> / (5<i>p</i>)</div>
+<div class="choice"><strong>K.</strong> <i>p</i> / (5<i>d</i>)</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 13</span><span class="q-topic">Modeling • Backsolve</span></div>
+    <p class="q-prompt">A jar has 32 coins consisting only of nickels and dimes. If the total value is $2.50, how many dimes are in the jar?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 14</div>
+<div class="choice"><strong>B.</strong> 16</div>
+<div class="choice"><strong>C.</strong> 18</div>
+<div class="choice"><strong>D.</strong> 20</div>
+<div class="choice"><strong>E.</strong> 22</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 14</span><span class="q-topic">Modeling • Break-Even</span></div>
+    <p class="q-prompt">A baker spends $120 on supplies and sells each cake for $22. If each cake costs $7 in ingredients to make, how many cakes must she sell to break even?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 6</div>
+<div class="choice"><strong>G.</strong> 7</div>
+<div class="choice"><strong>H.</strong> 8</div>
+<div class="choice"><strong>J.</strong> 9</div>
+<div class="choice"><strong>K.</strong> 10</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 15</span><span class="q-topic">Basic Statistics</span></div>
+    <p class="q-prompt">What is the range of the data set {19, 12, 27, 15, 31, 18}?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 12</div>
+<div class="choice"><strong>B.</strong> 15</div>
+<div class="choice"><strong>C.</strong> 17</div>
+<div class="choice"><strong>D.</strong> 19</div>
+<div class="choice"><strong>E.</strong> 21</div>
+    </div>
+  </article>
+
+
+  <footer class="doc-footer">
+    <span>Week 1 &bull; Practice Packet 4</span>
+    <span>Check your answers in <strong>week-1-answer-key-4.pdf</strong></span>
+  </footer>
+</body>
+</html>

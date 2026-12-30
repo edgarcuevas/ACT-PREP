@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 4 Practice Packet 6 — Full Timed Integration #6: Final 30+ Challenge</title>
+  <style>
+    :root {
+      --color-primary: #273c2c;
+      --color-secondary: #626868;
+      --color-muted: #939196;
+      --color-accent: #d3c1d2;
+      --color-canvas: #ffe2fe;
+      --color-surface: #ffffff;
+    }
+    @page { size: letter; margin: 0.55in 0.6in 0.6in; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 9.8pt;
+      line-height: 1.46;
+      color: var(--color-primary);
+      background-color: var(--color-surface);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .hero {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      padding: 15px 20px;
+      border-radius: 10px;
+      border-bottom: 4px solid var(--color-accent);
+      margin-bottom: 14px;
+    }
+    .hero-kicker {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 16pt;
+      line-height: 1.2;
+      color: var(--color-canvas);
+    }
+    .hero p { margin: 0; font-size: 9.2pt; color: var(--color-surface); }
+    .meta-bar { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .meta-pill {
+      background-color: rgba(255, 226, 254, 0.14);
+      border: 1px solid var(--color-accent);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 8.4pt;
+      color: var(--color-canvas);
+    }
+    .meta-pill strong { color: var(--color-surface); }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--color-accent);
+      padding-bottom: 4px;
+      margin: 14px 0 10px;
+      break-after: avoid;
+    }
+    .section-header h2 { margin: 0; font-size: 12pt; color: var(--color-primary); }
+    .section-tag {
+      background-color: var(--color-accent);
+      color: var(--color-primary);
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .question-card {
+      border: 1px solid var(--color-muted);
+      border-radius: 8px;
+      padding: 9px 13px;
+      margin-bottom: 9px;
+      background-color: var(--color-surface);
+      break-inside: avoid;
+    }
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .q-num { font-weight: 700; font-size: 9.5pt; color: var(--color-primary); }
+    .q-topic {
+      font-size: 7.5pt;
+      font-weight: 600;
+      background-color: var(--color-canvas);
+      color: var(--color-primary);
+      border: 1px solid var(--color-accent);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .q-prompt { margin: 0 0 6px; color: var(--color-primary); }
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      font-size: 8.9pt;
+      color: var(--color-secondary);
+    }
+    .choices.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice {
+      padding: 3px 6px;
+      border: 1px solid var(--color-accent);
+      border-radius: 5px;
+      background-color: rgba(255, 226, 254, 0.25);
+    }
+    .choice strong { color: var(--color-primary); }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      break-inside: avoid;
+    }
+    .quick-cell {
+      border: 1px solid var(--color-muted);
+      border-radius: 6px;
+      padding: 4px 8px;
+      background-color: var(--color-canvas);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.8pt;
+    }
+    .quick-cell .q-id { color: var(--color-secondary); font-weight: 600; }
+    .quick-cell .ans {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 8.2pt;
+    }
+    .solution-card {
+      border: 1px solid var(--color-muted);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      background-color: var(--color-surface);
+      break-inside: avoid;
+    }
+    .sol-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+    .sol-title { font-weight: 700; color: var(--color-primary); font-size: 9.5pt; }
+    .sol-badges { display: flex; gap: 6px; align-items: center; }
+    .badge-topic {
+      background-color: var(--color-accent);
+      color: var(--color-primary);
+      font-size: 7.4pt;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .badge-ans {
+      background-color: var(--color-primary);
+      color: var(--color-canvas);
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+    .sol-body { margin: 0; color: var(--color-secondary); font-size: 9pt; }
+    .sol-body strong { color: var(--color-primary); }
+    table.log-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 8.6pt;
+      break-inside: avoid;
+    }
+    table.log-table th {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      padding: 6px 8px;
+      text-align: left;
+    }
+    table.log-table td {
+      border: 1px solid var(--color-muted);
+      padding: 11px 8px;
+      color: var(--color-secondary);
+    }
+    table.log-table tr:nth-child(even) td { background-color: rgba(255, 226, 254, 0.28); }
+    .doc-footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--color-muted);
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: var(--color-secondary);
+    }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-kicker">ACT Math 4-Week Study Plan &bull; Week 4 &bull; Packet 6</div>
+    <h1>Full Timed Integration #6: Final 30+ Challenge</h1>
+    <p>20-question, 20-minute final mixed sprint at upper ACT difficulty + Error Log.</p>
+    <div class="meta-bar">
+      <div class="meta-pill"><strong>Target Pace:</strong> 20 Minutes</div>
+<div class="meta-pill"><strong>Goal Score:</strong> 16+ / 20 (80%+ &rarr; 28–30+ Scale)</div>
+    </div>
+  </header>
+
+  <div class="section-header"><h2>Timed Mixed Sprint #6 (Questions 1–20)</h2><span class="section-tag">20 Minutes • Final Challenge</span></div>
+
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 1</span><span class="q-topic">Essential Skills • Speed</span></div>
+    <p class="q-prompt">A cyclist rides 18 miles in 1.5 hours and 12 miles in 1 hour. What is the average speed for the whole trip?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 10 mph</div>
+<div class="choice"><strong>B.</strong> 12 mph</div>
+<div class="choice"><strong>C.</strong> 14 mph</div>
+<div class="choice"><strong>D.</strong> 15 mph</div>
+<div class="choice"><strong>E.</strong> 16 mph</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 2</span><span class="q-topic">Algebra • Quadratic</span></div>
+    <p class="q-prompt">If <i>x</i><sup>2</sup> + <i>kx</i> + 16 = (<i>x</i> + 4)<sup>2</sup>, what is <i>k</i>?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 2</div>
+<div class="choice"><strong>G.</strong> 4</div>
+<div class="choice"><strong>H.</strong> 8</div>
+<div class="choice"><strong>J.</strong> 12</div>
+<div class="choice"><strong>K.</strong> 16</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 3</span><span class="q-topic">Modeling • Percent</span></div>
+    <p class="q-prompt">A store marks up a $60 item by 40%, then discounts it by 25%. What is the final price?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> $60</div>
+<div class="choice"><strong>B.</strong> $63</div>
+<div class="choice"><strong>C.</strong> $66</div>
+<div class="choice"><strong>D.</strong> $69</div>
+<div class="choice"><strong>E.</strong> $72</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 4</span><span class="q-topic">Geometry • Parallel</span></div>
+    <p class="q-prompt">Two parallel lines are cut by a transversal. One acute angle is 52&deg;. What is an obtuse angle formed?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 38&deg;</div>
+<div class="choice"><strong>G.</strong> 52&deg;</div>
+<div class="choice"><strong>H.</strong> 128&deg;</div>
+<div class="choice"><strong>J.</strong> 138&deg;</div>
+<div class="choice"><strong>K.</strong> 142&deg;</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 5</span><span class="q-topic">Functions • Inverse</span></div>
+    <p class="q-prompt">If <i>f</i>(<i>x</i>) = 2<i>x</i><sup>3</sup> + 1, what is <i>f</i><sup>&minus;1</sup>(17)?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 2</div>
+<div class="choice"><strong>B.</strong> 3</div>
+<div class="choice"><strong>C.</strong> 4</div>
+<div class="choice"><strong>D.</strong> 8</div>
+<div class="choice"><strong>E.</strong> 9</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 6</span><span class="q-topic">Statistics • Prob</span></div>
+    <p class="q-prompt">A bag has 5 red and 3 green balls. Two are drawn without replacement. What is P(both red)?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 5/14</div>
+<div class="choice"><strong>G.</strong> 25/64</div>
+<div class="choice"><strong>H.</strong> 3/14</div>
+<div class="choice"><strong>J.</strong> 5/28</div>
+<div class="choice"><strong>K.</strong> 1/4</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 7</span><span class="q-topic">Number & Quantity • Log</span></div>
+    <p class="q-prompt">What is log<sub>10</sub>(0.001)?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> &minus;4</div>
+<div class="choice"><strong>B.</strong> &minus;3</div>
+<div class="choice"><strong>C.</strong> &minus;2</div>
+<div class="choice"><strong>D.</strong> 2</div>
+<div class="choice"><strong>E.</strong> 3</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 8</span><span class="q-topic">Algebra • Abs Value</span></div>
+    <p class="q-prompt">What is the sum of the solutions to |2<i>x</i> &minus; 1| = 9?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 0</div>
+<div class="choice"><strong>G.</strong> 1</div>
+<div class="choice"><strong>H.</strong> 4</div>
+<div class="choice"><strong>J.</strong> 5</div>
+<div class="choice"><strong>K.</strong> 9</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 9</span><span class="q-topic">Geometry • Circle</span></div>
+    <p class="q-prompt">Find the radius of (<i>x</i> + 2)<sup>2</sup> + (<i>y</i> &minus; 5)<sup>2</sup> = 81.</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 3</div>
+<div class="choice"><strong>B.</strong> 7</div>
+<div class="choice"><strong>C.</strong> 9</div>
+<div class="choice"><strong>D.</strong> 27</div>
+<div class="choice"><strong>E.</strong> 81</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 10</span><span class="q-topic">Essential Skills • Mean</span></div>
+    <p class="q-prompt">The mean of 5 numbers is 20. If one number is 32, what is the mean of the other 4?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 15</div>
+<div class="choice"><strong>G.</strong> 16</div>
+<div class="choice"><strong>H.</strong> 17</div>
+<div class="choice"><strong>J.</strong> 18</div>
+<div class="choice"><strong>K.</strong> 19</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 11</span><span class="q-topic">Modeling • System</span></div>
+    <p class="q-prompt">3 pens and 2 notebooks cost $11. 1 pen and 2 notebooks cost $7. How much does 1 pen cost?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> $1.50</div>
+<div class="choice"><strong>B.</strong> $2.00</div>
+<div class="choice"><strong>C.</strong> $2.50</div>
+<div class="choice"><strong>D.</strong> $3.00</div>
+<div class="choice"><strong>E.</strong> $3.50</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 12</span><span class="q-topic">Functions • Seq</span></div>
+    <p class="q-prompt">What is the 5th term of the geometric sequence 80, 40, 20, ...?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 2.5</div>
+<div class="choice"><strong>G.</strong> 5</div>
+<div class="choice"><strong>H.</strong> 10</div>
+<div class="choice"><strong>J.</strong> 12.5</div>
+<div class="choice"><strong>K.</strong> 15</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 13</span><span class="q-topic">Number & Quantity • Exp</span></div>
+    <p class="q-prompt">If 2<sup>3<i>x</i></sup> = 64, what is <i>x</i>?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 2</div>
+<div class="choice"><strong>B.</strong> 3</div>
+<div class="choice"><strong>C.</strong> 4</div>
+<div class="choice"><strong>D.</strong> 6</div>
+<div class="choice"><strong>E.</strong> 8</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 14</span><span class="q-topic">Algebra • Perp</span></div>
+    <p class="q-prompt">What is the slope of a line perpendicular to 2<i>x</i> &minus; 3<i>y</i> = 9?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> &minus;3/2</div>
+<div class="choice"><strong>G.</strong> &minus;2/3</div>
+<div class="choice"><strong>H.</strong> 2/3</div>
+<div class="choice"><strong>J.</strong> 3/2</div>
+<div class="choice"><strong>K.</strong> 3</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 15</span><span class="q-topic">Geometry • Area</span></div>
+    <p class="q-prompt">A rhombus has diagonals of length 10 and 16. What is its area?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 26</div>
+<div class="choice"><strong>B.</strong> 40</div>
+<div class="choice"><strong>C.</strong> 80</div>
+<div class="choice"><strong>D.</strong> 120</div>
+<div class="choice"><strong>E.</strong> 160</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 16</span><span class="q-topic">Statistics • Counting</span></div>
+    <p class="q-prompt">How many 4-letter arrangements can be made from {A, B, C, D} without repeats?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 12</div>
+<div class="choice"><strong>G.</strong> 16</div>
+<div class="choice"><strong>H.</strong> 24</div>
+<div class="choice"><strong>J.</strong> 64</div>
+<div class="choice"><strong>K.</strong> 256</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 17</span><span class="q-topic">Functions • Asymptote</span></div>
+    <p class="q-prompt">What is the horizontal asymptote of <i>y</i> = (10<i>x</i> + 3) / (5<i>x</i> &minus; 2)?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> <i>y</i> = &minus;3/2</div>
+<div class="choice"><strong>B.</strong> <i>y</i> = 2/5</div>
+<div class="choice"><strong>C.</strong> <i>y</i> = 2</div>
+<div class="choice"><strong>D.</strong> <i>y</i> = 5</div>
+<div class="choice"><strong>E.</strong> <i>y</i> = 10</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 18</span><span class="q-topic">Modeling • Ratio</span></div>
+    <p class="q-prompt">Concrete is 1 part cement to 4 parts sand. How many pounds of cement are in 75 lb of mix?</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 12</div>
+<div class="choice"><strong>G.</strong> 15</div>
+<div class="choice"><strong>H.</strong> 18</div>
+<div class="choice"><strong>J.</strong> 20</div>
+<div class="choice"><strong>K.</strong> 25</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 19</span><span class="q-topic">Geometry • Trig</span></div>
+    <p class="q-prompt">In right triangle <i>ABC</i> (&ang;<i>C</i> = 90&deg;), sin <i>A</i> = 0.8 and <i>AB</i> = 25. What is <i>BC</i>?</p>
+    <div class="choices">
+      <div class="choice"><strong>A.</strong> 15</div>
+<div class="choice"><strong>B.</strong> 16</div>
+<div class="choice"><strong>C.</strong> 18</div>
+<div class="choice"><strong>D.</strong> 20</div>
+<div class="choice"><strong>E.</strong> 24</div>
+    </div>
+  </article>
+  <article class="question-card">
+    <div class="q-top"><span class="q-num">Question 20</span><span class="q-topic">Number & Quantity • Complex</span></div>
+    <p class="q-prompt">Evaluate (1 + <i>i</i>)<sup>2</sup>, where <i>i</i><sup>2</sup> = &minus;1.</p>
+    <div class="choices">
+      <div class="choice"><strong>F.</strong> 0</div>
+<div class="choice"><strong>G.</strong> 2</div>
+<div class="choice"><strong>H.</strong> 2<i>i</i></div>
+<div class="choice"><strong>J.</strong> &minus;2<i>i</i></div>
+<div class="choice"><strong>K.</strong> 1 + 2<i>i</i></div>
+    </div>
+  </article>
+
+  <div class="section-header"><h2>ACT Math Error Log (Sprint #6)</h2><span class="section-tag">Categorize Every Miss</span></div>
+  <table class="log-table">
+    <thead><tr><th style="width: 10%;">Q#</th><th style="width: 22%;">ACT Category</th><th style="width: 24%;">Error Type (Circle One)</th><th style="width: 44%;">Root Cause &amp; Rule to Remember</th></tr></thead>
+    <tbody>
+      <tr><td></td><td></td><td>Content &bull; Modeling &bull; Silly</td><td></td></tr>
+      <tr><td></td><td></td><td>Content &bull; Modeling &bull; Silly</td><td></td></tr>
+      <tr><td></td><td></td><td>Content &bull; Modeling &bull; Silly</td><td></td></tr>
+      <tr><td></td><td></td><td>Content &bull; Modeling &bull; Silly</td><td></td></tr>
+      <tr><td></td><td></td><td>Content &bull; Modeling &bull; Silly</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <footer class="doc-footer">
+    <span>Week 4 &bull; Practice Packet 6</span>
+    <span>Check your answers in <strong>week-4-answer-key-6.pdf</strong></span>
+  </footer>
+</body>
+</html>
